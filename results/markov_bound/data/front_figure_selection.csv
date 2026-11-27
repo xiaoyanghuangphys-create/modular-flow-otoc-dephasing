@@ -1,0 +1,10 @@
+figure,model,param,L,probe,placement,generator,window
+front_nn,NN,p=0.2,32,Zpair1,center,global,Static or numerically flat time traces; no growth plane qualified.
+front_pl,PL,p=0.2;alpha=1.75,24,Zpair1,center,global,window clock 1–6; rejected; log prediction RMSE 0.9
+front_bilocal_nn,bilocal_NN,p=0.2,32,interlaced,center,global,window clock 0.25–2; rejected; log prediction RMSE 1.6
+front_classical_ising,classical_Ising,beta=0.4,80,conditional_Pauli,center,global,Static or numerically flat time traces; no growth plane qualified.
+front_integrable,integrable,beta=0.7,128,XX,center,global,window clock 1–6; rejected; log prediction RMSE 3
+front_noisy_circuit,noisy_circuit,noise=0.35,10,XZ,center,global,window clock 0.25–2; rejected; log prediction RMSE 1
+front_product,product,beta=0,16,XZ,center,global,Static or numerically flat time traces; no growth plane qualified.
+front_stacked_gibbs,stacked_Gibbs,beta=0.2;classical=1,128,projector_X,center,global,window clock 1–6; rejected; log prediction RMSE 0.45
+front_tilted,tilted,beta=0.7,11,XX,center,global,window clock 0.5–4; rejected; log prediction RMSE 1.3

@@ -1,0 +1,67 @@
+{
+  "primary_signal": "G_F=-Re F_conn",
+  "primary_families": 142,
+  "primary_status_by_model": {
+    "NN": {
+      "no exponential regime in tested windows": 5
+    },
+    "PL": {
+      "no exponential regime in tested windows": 40,
+      "unresolved": 10
+    },
+    "classical_Ising": {
+      "no exponential regime in tested windows": 6
+    },
+    "integrable": {
+      "no exponential regime in tested windows": 30
+    },
+    "noisy_circuit": {
+      "no exponential regime in tested windows": 13
+    },
+    "product": {
+      "no exponential regime in tested windows": 1
+    },
+    "stacked_Gibbs": {
+      "unresolved": 2
+    },
+    "tilted": {
+      "no exponential regime in tested windows": 34,
+      "unresolved": 1
+    }
+  },
+  "physical_signal_families": 735,
+  "all_physical_promotions": 0,
+  "primary_promotions": 0,
+  "synthetic_positive_controls": [
+    {
+      "model": "synthetic_exp_above",
+      "xi": 0.9999520444819477,
+      "kM": 1.0000479578178942,
+      "kappa": 0.5500031472994664,
+      "a": 1.8181714139455982,
+      "ratio": 1.8182586094791688,
+      "lam": 1.6999801322303065
+    },
+    {
+      "model": "synthetic_exp_below",
+      "xi": 2.9982610025173497,
+      "kM": 0.3335266673449699,
+      "kappa": 0.549992407238312,
+      "a": 1.8182069185669676,
+      "ratio": 0.6064204940932078,
+      "lam": 1.7000083773826664
+    }
+  ],
+  "conditional_conjecture": "insufficient to establish or falsify",
+  "unconditional_envelope": "refuted for the primary signal including its static connected part",
+  "integrable_static_rate": "2 acosh(((pi/(2 beta))^2+1+g^2)/(2g)) for the stated spin chains with g>=1 and (pi/(2 beta))^2>=g^2-1",
+  "data_units": {
+    "x": "nearest physical sites, lattice spacings",
+    "s": "modular time",
+    "t_phys": "beta*s for Gibbs; conventional Heisenberg sign reversed",
+    "entropies": "nats"
+  },
+  "preregistration_commit": "5944e1d",
+  "parent_branch": "research/modular-otoc-phase-diagnostics",
+  "parent_sha": "f9ad006e815e6a72005d8793a64b47840f14f553"
+}

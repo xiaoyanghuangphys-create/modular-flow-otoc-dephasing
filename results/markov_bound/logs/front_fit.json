@@ -1,0 +1,11 @@
+{
+  "seconds": 25.476620625000002,
+  "peak_rss_MiB": 752.25,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "seed": 91423,
+  "physical_rows": 174894,
+  "windows": 44784,
+  "grid_thresholds": 74892,
+  "signal_families": 743
+}

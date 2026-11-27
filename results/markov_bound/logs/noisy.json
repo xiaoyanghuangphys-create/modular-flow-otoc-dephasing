@@ -1,0 +1,10 @@
+{
+  "seconds": 107.995466875,
+  "peak_mib": 289.296875,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "rows": 7396,
+  "states": 11,
+  "smoke": false,
+  "seed": null
+}

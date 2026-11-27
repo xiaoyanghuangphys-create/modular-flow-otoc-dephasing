@@ -1,0 +1,7 @@
+{
+  "seconds": 45.137514458,
+  "beta": 1e-06,
+  "physical_infinite_T_trace_identity_error": 2.1094237467877974e-15,
+  "numpy": "2.0.2",
+  "python": "3.9.6"
+}
