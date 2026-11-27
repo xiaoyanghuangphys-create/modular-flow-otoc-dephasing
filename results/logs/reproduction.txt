@@ -1,9 +1,10 @@
-Clean local clone of scientific code and data 919c6b058ba1f4441e5d78ebc13a54a23a6619a2
-Cache directories absent on entry; deterministic CPU calculations.
+Clean checkout of release code and report at b34b90e771ae813c6655585ca86b1417909a221b
+Local temporary outputs were empty before the run. Python 3.9.6, OpenBLAS and vecLib threads limited to one.
 $ python -m pytest -q
-........................................................................ [ 55%]
-..........................................................               [100%]
-130 passed in 0.43s
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+...........                                                              [100%]
+155 passed in 0.45s
 $ python scripts/run_static.py --config configs/static_smoke.json --output $AUDIT/smoke
 {
   "config": "static_smoke.json",
@@ -16,8 +17,8 @@ $ python scripts/run_static.py --config configs/static_smoke.json --output $AUDI
   "platform": "Darwin arm64",
   "precision": "float64",
   "algorithm": "deterministic enumeration",
-  "wall_seconds": 0.02189475000000002,
-  "peak_RSS_MiB": 45.484375
+  "wall_seconds": 0.02273291699999999,
+  "peak_RSS_MiB": 45.453125
 }
 $ python scripts/run_dynamics.py --config configs/dynamics_smoke.json --out $AUDIT/smoke
 L=6 complete, 42 pairs
@@ -36,8 +37,8 @@ $ python scripts/run_static.py --output $AUDIT/fresh
   "platform": "Darwin arm64",
   "precision": "float64",
   "algorithm": "deterministic enumeration",
-  "wall_seconds": 32.572540458,
-  "peak_RSS_MiB": 203.1875
+  "wall_seconds": 29.368809917,
+  "peak_RSS_MiB": 213.0
 }
 $ python scripts/run_dynamics.py --out $AUDIT/fresh
 L=8 complete, 448 pairs
@@ -49,23 +50,28 @@ L=18 complete, 324 pairs
 L=20 complete, 88 pairs
 $ python scripts/analyze_dynamics.py --out $AUDIT/fresh
 
-Completed initial production and analysis
-Elapsed seconds 65.099
 $ python scripts/plot_static.py --root $AUDIT/fresh
 
 $ python scripts/plot_dynamics.py --out $AUDIT/fresh
-'created' timestamp seems very low; regarding as unix timestamp
-'modified' timestamp seems very low; regarding as unix timestamp
-'created' timestamp seems very low; regarding as unix timestamp
-'modified' timestamp seems very low; regarding as unix timestamp
-'created' timestamp seems very low; regarding as unix timestamp
-'modified' timestamp seems very low; regarding as unix timestamp
+
 $ python scripts/crossover.py --out $AUDIT/fresh
-{'cases': 78, 'rows': 156, 'elapsed_s': 4.947860708, 'peak_rss_mib': 199.140625}
+{'cases': 78, 'rows': 156, 'elapsed_s': 4.752141667, 'peak_rss_mib': 168.0}
 $ python scripts/window_scaling.py --out $AUDIT/fresh
-{'rows': 168, 'seconds': 0.158289791, 'peak_rss_mib': 69.984375, 'max_mass_error': np.float64(4.973799150320701e-13)}
-$ python scripts/verify.py --data-only --results $AUDIT/fresh
+{'rows': 168, 'seconds': 0.16105049999999999, 'peak_rss_mib': 69.828125, 'max_mass_error': np.float64(4.973799150320701e-13)}
+$ python scripts/bulk.py --out $AUDIT/fresh
+{'rows': 960, 'seconds': 3.2117234590000003, 'peak_rss_mib': 84.25, 'max_mass_error': np.float64(1.7763568394002505e-15), 'seed': None}
+$ python scripts/verify.py --results $AUDIT/fresh --data-only
 3952 curve rows verified against baselines, subtractions, and proven zeros
 15230 matched information rows verified
-19 numeric datasets reproduced: CSV byte equality, NPZ per-array equality.
-16 PNG figures reproduced with identical decoded pixels.
+$ python scripts/verify.py
+3952 curve rows verified against baselines, subtractions, and proven zeros
+15230 matched information rows verified
+20 dataset hashes, 17 figure families and 52 local document links verified
+20 data files reproduced byte-for-byte against the release checkout.
+34 figures files reproduced byte-for-byte against the release checkout.
+Elapsed seconds 87.939
+
+GitHub rendered the unchanged report blob at source revision b34b90e771ae813c6655585ca86b1417909a221b.
+The contents API with the html media type returned 24 headings, 17 figure images,
+675 inline math elements, and 17 display math elements. All 17 displays in the
+Markdown source were represented. All report images resolved in the local tree.
