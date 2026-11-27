@@ -16,6 +16,18 @@ Under nearest-neighbor noise, the coherence length of two interlaced pairs diver
 
 To repeat the follow-up with the dependencies below, run `python scripts/transition_reproduce.py --out /tmp/modular-otoc-reproduction --check-reference` from the repository root. Use a new or empty destination. The reference run reproduced every dataset and figure byte for byte. [Clean reproduction log](results/transition/logs/reproduction.txt)
 
+### Does the Markov length bound an exponential modular OTOC front?
+
+Tests with local probes in dephased paramagnets, quantum Ising Gibbs states and a noisy entangled chain found no physical front that passed the joint time-and-distance exponential criteria. For the transverse Ising Gibbs state, the spatial CMI has an exact decay rate, yet a local transverse-spin front weakens enough that every fixed positive threshold eventually disappears. The proposed inequality for a genuine growth front remains open. A separate Gibbs construction violates an unconditional spatial envelope through its static connected signal. [Research report](report/modular_otoc_markov_length_bound.md) · [Machine-readable findings](results/markov_bound/summary.json) · [Data and figure manifest](results/markov_bound/manifest.json)
+
+From the repository root with the dependencies below installed, run the smoke test, reproduce the full study against the reference files, or verify the saved release.
+
+```sh
+python scripts/markov_bound_reproduce.py --smoke --out "$(mktemp -d)"
+python scripts/markov_bound_reproduce.py --out "$(mktemp -d)" --check-reference
+python scripts/markov_bound_verify.py --check
+```
+
 ### Reproduce the calculations
 
 Run the following from the repository root. The tested environment used Python 3.9.6 on arm64 macOS. The exact dependency versions are in [requirements.txt](requirements.txt). All calculations use CPU enumeration or the analytic reductions described in the report.

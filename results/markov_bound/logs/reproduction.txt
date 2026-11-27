@@ -1,0 +1,23 @@
+Markov-length study — reference release audit
+
+Platform: Apple M2, 8 GiB, macOS 26.5.1 arm64. Python 3.9.6, NumPy 2.0.2,
+SciPy 1.13.1, Matplotlib 3.9.4, pytest 8.4.2. Single-thread BLAS in reproduction.
+Base: f9ad006e815e6a72005d8793a64b47840f14f553
+Registered fit protocol: 5944e1d
+Calculation sources and archived scientific output: 8debbad95cac34ecbc7e42fea67bdb5f3b667f37
+
+python3 -m pytest -q
+301 passed. A clean checkout independently passed all 301 tests.
+python3 scripts/verify.py
+3952 original curve rows, 15230 matched information rows, 20 datasets, 17 figure
+families and 59 local document links verified in the working release.
+python3 scripts/transition_manifest.py --check
+56 previous-phase data/figure files, 29 provenance hashes and 55 links verified.
+
+python3 scripts/markov_bound_reproduce.py --smoke --out NEW_EMPTY_DIRECTORY
+Two runs in independent temporary directories. 19 generation stages, then verifier.
+One timed run took 36.69 s. 1,439 physical rows, 3,612 sampled thresholds,
+12 exact CMI rates. All eight synthetic classifications passed independent checks.
+70/70 scientific artifacts were byte-identical across the two smoke runs.
+Each of the 19 smoke PDFs was rasterized with Poppler and each PNG decoded.
+For the full reference figures, all 23 PDF/PNG pairs were rendered and inspected.

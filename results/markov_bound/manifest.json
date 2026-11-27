@@ -1,0 +1,1645 @@
+{
+  "format_version": 1,
+  "smoke": false,
+  "base_revision": "f9ad006e815e6a72005d8793a64b47840f14f553",
+  "path_convention": "Inputs and artifact keys are relative to the output root. Configurations and sources are repository-relative. Inputs may also be in-memory tables written by the same command.",
+  "artifacts": {
+    "data/contour_scales.csv.gz": {
+      "bytes": 190770,
+      "sha256": "07ab4ce823f4513323b0e3d44e509eb6d3c8ad4ae42b13062cb21ebc30f630e8",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "data/diagonal_thresholds.csv": {
+      "bytes": 16823,
+      "sha256": "2860d405964ef02c6ef49ec7f8187675f92741f30d0e481ea700729887afafef",
+      "command": "python3 scripts/markov_bound_diagonal.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_diagonal.json"
+      ],
+      "inputs": []
+    },
+    "data/dynamic_diagonal.csv.gz": {
+      "bytes": 4237451,
+      "sha256": "926d677770a0e761bef97460d95a4a682bb78fec4d628c0572059e357d1a360d",
+      "command": "python3 scripts/markov_bound_diagonal.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_diagonal.json"
+      ],
+      "inputs": []
+    },
+    "data/dynamic_gibbs.csv": {
+      "bytes": 14736082,
+      "sha256": "0a889c4efdd749918a9d11ffdc0b4d192b1b23b8b68d9abee1edead9334aed8c",
+      "command": "python3 scripts/markov_bound_gibbs_dynamics.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_dynamics.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_dynamics.json"
+      ],
+      "inputs": []
+    },
+    "data/dynamic_noisy.csv.gz": {
+      "bytes": 449256,
+      "sha256": "11feb2063992488904b6e2774c8ff2cc13ac862182a80a10540b1d6f550aa462",
+      "command": "python3 scripts/markov_bound_noisy.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_noisy.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/noisy_chain.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_noisy.json"
+      ],
+      "inputs": []
+    },
+    "data/dynamic_stack.csv.gz": {
+      "bytes": 265622,
+      "sha256": "c6fe0d2c6ae95b56653624d2bfaa34a8775f71b13b58a23072d2a7693460cf71",
+      "command": "python3 scripts/markov_bound_envelope.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_envelope.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_envelope.json"
+      ],
+      "inputs": []
+    },
+    "data/dynamic_ultrahot.csv": {
+      "bytes": 342008,
+      "sha256": "c6733c0098bb5417bef48a5da8c1fc34a765933ef8bfde096076b941a5f86197",
+      "command": "python3 scripts/markov_bound_ultrahot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_dynamics.py",
+        "scripts/markov_bound_ultrahot.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_ultrahot.json"
+      ],
+      "inputs": []
+    },
+    "data/envelope_exact.csv": {
+      "bytes": 58669,
+      "sha256": "e199516041eba2f8e7c058967fc6d1efa10847e13f6662828328917dc5dbcb64",
+      "command": "python3 scripts/markov_bound_diagonal.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_diagonal.json"
+      ],
+      "inputs": []
+    },
+    "data/envelope_gibbs.csv": {
+      "bytes": 218309,
+      "sha256": "8ffab61935e04640f808b5227904573bde9c6f9f343828108c27bcfdfef69891",
+      "command": "python3 scripts/markov_bound_envelope.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_envelope.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_envelope.json"
+      ],
+      "inputs": []
+    },
+    "data/envelope_trials.csv.gz": {
+      "bytes": 340634,
+      "sha256": "ba2dc1ba2cfce6f8ecafd9cea52b43c76a58be2255bbd9f201a92c1434ade039",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/synthetic_signals.csv.gz"
+      ]
+    },
+    "data/falsification_matrix.csv": {
+      "bytes": 257101,
+      "sha256": "8ab78c06674e5cd35f169bbce31dd02b5d6760a66390a37fcdd65fe8572fda44",
+      "command": "python3 scripts/markov_bound_summary.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_summary.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/front_families.csv",
+        "data/synthetic_information.csv"
+      ]
+    },
+    "data/front_families.csv": {
+      "bytes": 73956,
+      "sha256": "61b2c2a1260c5b01528fa9d414d3e909b40ce4d718abd9903643a1750e9ea86b",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/joint_windows.csv.gz"
+      ]
+    },
+    "data/front_figure_selection.csv": {
+      "bytes": 1129,
+      "sha256": "18ad40aea1c39fafe4e1f366cf436742aa2e7f65c9d8836e96e8cfb9be5fa774",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "data/front_sliding_quartets.csv.gz": {
+      "bytes": 598325,
+      "sha256": "479803c98f524c7fb4d38f1a4d7c2d036982e9d1bc153c59cb3c77f5d45a56a9",
+      "command": "python3 scripts/markov_bound_front_sensitivity.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_sensitivity.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json",
+        "configs/markov_bound_fit_sensitivity.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv"
+      ]
+    },
+    "data/gibbs_contours.csv": {
+      "bytes": 9745,
+      "sha256": "20d8c98d572f610ab56613b5e1e1bbfe041b4fd645ac223bd204c66af72fa5d3",
+      "command": "python3 scripts/markov_bound_gibbs_contours.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_contours.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_dynamics.json"
+      ],
+      "inputs": []
+    },
+    "data/gibbs_wick_edge.csv": {
+      "bytes": 425604,
+      "sha256": "91eb37aadb2bc1ea8e7c2ecafdfcaccbb887642e77d46c4bffe402084befa51a",
+      "command": "python3 scripts/markov_bound_gibbs_edge.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_edge.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_edge.json"
+      ],
+      "inputs": []
+    },
+    "data/gibbs_wick_summary.csv": {
+      "bytes": 3511,
+      "sha256": "b125689b8a9403b8f2489e75fa7d6b45aec633a8eaa414e26658e48d9ab5e61e",
+      "command": "python3 scripts/markov_bound_gibbs_edge.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_edge.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_edge.json"
+      ],
+      "inputs": []
+    },
+    "data/joint_windows.csv.gz": {
+      "bytes": 4121834,
+      "sha256": "50db8e3ee65dc456cb0eade612f0b81fc57867cbd0dfef5ee8f383845451506a",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/synthetic_signals.csv.gz"
+      ]
+    },
+    "data/noisy_states.csv": {
+      "bytes": 2893,
+      "sha256": "0b7896edd0b8f9af9aedf2429c4df239246b98b8d17763a279e4e7bdb1e3e440",
+      "command": "python3 scripts/markov_bound_noisy.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_noisy.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/noisy_chain.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_noisy.json"
+      ],
+      "inputs": []
+    },
+    "data/static_classical.csv": {
+      "bytes": 419653,
+      "sha256": "bd56847a84b72586db77dc84800304aa9444dd5327e6abeb79c44132ad4cc34c",
+      "command": "python3 scripts/markov_bound_static.py classical --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": []
+    },
+    "data/static_effective.csv": {
+      "bytes": 445240,
+      "sha256": "db2c5a51c3636f60317c72617e9d329ae2b67529379204a1aa04ec115e46af96",
+      "command": "python3 scripts/markov_bound_static.py fit --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "data/static_gaussian.csv": {
+      "bytes": 251332,
+      "sha256": "5e43fc0674a2d85e591b725408fb3b79102ddd5ca011be7c3e412593ec65c5c1",
+      "command": "python3 scripts/markov_bound_static.py gaussian --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": []
+    },
+    "data/static_noisy.csv": {
+      "bytes": 14221,
+      "sha256": "08ca01e441c7015585dd331b71590acc75d72206721f814bab538b79e31499b4",
+      "command": "python3 scripts/markov_bound_noisy.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_noisy.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/noisy_chain.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_noisy.json"
+      ],
+      "inputs": []
+    },
+    "data/static_precision.csv": {
+      "bytes": 1144,
+      "sha256": "9fb0b66705dc829a1de40392ea90b07246bbaabb65d9cc6acb3de90135108240",
+      "command": "python3 scripts/markov_bound_static.py precision --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": []
+    },
+    "data/static_quantum.csv": {
+      "bytes": 100263,
+      "sha256": "3a4ce38ff8b549d3cef814fc28f67e2de4ade43f500614c7bb81955b4204691a",
+      "command": "python3 scripts/markov_bound_static.py quantum --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": []
+    },
+    "data/static_size_drift.csv": {
+      "bytes": 361534,
+      "sha256": "dd23817c1eb70926f4102b453a3599da8685d343c855b48cbc47840b68ecafbb",
+      "command": "python3 scripts/markov_bound_static.py fit --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "data/static_window.csv": {
+      "bytes": 11239,
+      "sha256": "85900b5e42564f71c56b55472dacc32b8aa8a8671da223eea7d269c1505d7e74",
+      "command": "python3 scripts/markov_bound_diagonal.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_diagonal.json"
+      ],
+      "inputs": []
+    },
+    "data/static_window_fits.csv": {
+      "bytes": 1488475,
+      "sha256": "e617e330f5c27b19951b56afcd1b4eb77ba666384c873df14b41630e44c77cee",
+      "command": "python3 scripts/markov_bound_static.py fit --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "data/synthetic_information.csv": {
+      "bytes": 11574,
+      "sha256": "2f79899945889fca3bdb213283c4d527ce901dcba66ea38a0b10fad24f52b59b",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": []
+    },
+    "data/synthetic_signals.csv.gz": {
+      "bytes": 460680,
+      "sha256": "03df23d068c61375f46681d6e2cb98dcf0290d72db91dff2bafb28e74630bcee",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": []
+    },
+    "data/threshold_grid.csv.gz": {
+      "bytes": 276960,
+      "sha256": "4604d22fd99a71ca3b447c251fc9e43f9bfad5cb4c24fe5a030d5ea252a5e77e",
+      "command": "python3 scripts/markov_bound_fit.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/synthetic_signals.csv.gz"
+      ]
+    },
+    "figures/dephasing_controls.pdf": {
+      "bytes": 35329,
+      "sha256": "7afb3a9023cbbab7b51a88d1b805f34a8e6f0e49dfbde5f55287a9350ca7ef6a",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz"
+      ]
+    },
+    "figures/dephasing_controls.png": {
+      "bytes": 224209,
+      "sha256": "1fe497d33b7141ba7804882bce3371b6ca13f0b5bd38b3b61cdd67a82a21f7bd",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz"
+      ]
+    },
+    "figures/envelope.pdf": {
+      "bytes": 29574,
+      "sha256": "28bf1cfad21cd9d023e3293c307a49b4267e5493c6dca81aa13dfaa1c3b89e37",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/envelope_exact.csv",
+        "data/envelope_gibbs.csv"
+      ]
+    },
+    "figures/envelope.png": {
+      "bytes": 217409,
+      "sha256": "cafd5ac5dc26158d0d6bcaad2c6f720b0e8bc94945e0f7c3ad49f4de491b1c0e",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/envelope_exact.csv",
+        "data/envelope_gibbs.csv"
+      ]
+    },
+    "figures/front_bilocal_nn.pdf": {
+      "bytes": 48499,
+      "sha256": "27ac1349e30520456945d588bc5fc73be48f9eb1c0806dd43743da211b3148c1",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_bilocal_nn.png": {
+      "bytes": 258034,
+      "sha256": "73d6502bceae0b8aaa7863a3966d51e4ec858f828f652a33088c5babfb3a9032",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_calibration.pdf": {
+      "bytes": 20828,
+      "sha256": "6ea2ad08d9e085c8d9eee2319df5fa9d6f805eccbab11d83c582946688301614",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/front_families.csv",
+        "data/joint_windows.csv.gz",
+        "data/synthetic_information.csv"
+      ]
+    },
+    "figures/front_calibration.png": {
+      "bytes": 108723,
+      "sha256": "b6798619b877e1cc3c17a61370bba63538d3b5cc31c5783fd888a6e8e6e81095",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/front_families.csv",
+        "data/joint_windows.csv.gz",
+        "data/synthetic_information.csv"
+      ]
+    },
+    "figures/front_classical_ising.pdf": {
+      "bytes": 20242,
+      "sha256": "fff3e17dab462c071e79e42bceb854f30b6757c970309281e09326ca5e056405",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_classical_ising.png": {
+      "bytes": 46375,
+      "sha256": "20f552f7f768326ccdc58a47023a8dce73ac39ee7bec8072eb93c319aa4bf006",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_converged_ray.pdf": {
+      "bytes": 25465,
+      "sha256": "a7ef35c087b28f587b4266757829baa4b78a667bb75625b40711a20198a70fbf",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv"
+      ]
+    },
+    "figures/front_converged_ray.png": {
+      "bytes": 92319,
+      "sha256": "04af96a8f83b6b3c5ce0c84b99016cc03ef1de7355a4a14a9cd5b4065c57cf32",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv"
+      ]
+    },
+    "figures/front_integrable.pdf": {
+      "bytes": 56057,
+      "sha256": "27acb54eb968219b522c5291a1dac2eedc3d9a8b01b0afd042d637da165795cf",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_integrable.png": {
+      "bytes": 257169,
+      "sha256": "68e8db186f1a27f7794794f356d14a3dc661c3f403328a00ae8b984b0ad90c65",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_nn.pdf": {
+      "bytes": 18721,
+      "sha256": "d6dd050fe947ba603f74e5e7ef76ec80a5d8233d051972eb80a9d630543229fc",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_nn.png": {
+      "bytes": 49679,
+      "sha256": "f8c245f8effdb884d938eef4440ff21350858a4da977ae67a653fd13029a8902",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_noisy_circuit.pdf": {
+      "bytes": 50567,
+      "sha256": "93318731993555390c0b036d91f71fa0551ca8c28232fef35f5d8b727a698c87",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_noisy_circuit.png": {
+      "bytes": 244439,
+      "sha256": "5f9e2b54a7ca85764890550c32340e499fcf084f0f9a3bc937d37476fc7dd0c6",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_pl.pdf": {
+      "bytes": 53267,
+      "sha256": "5265318763cbbf0f38d39157fb6f02d9021d336a56584f6b584b4c4bbbf3dae5",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_pl.png": {
+      "bytes": 253833,
+      "sha256": "4aecdd5990c90430a9e456b31976040735988117b7d0b02fd6601129fb279242",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_product.pdf": {
+      "bytes": 19400,
+      "sha256": "2cebd606f2a499cde29577d6323a79a464e491c01f38520f73738e6c98e08394",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_product.png": {
+      "bytes": 49967,
+      "sha256": "bd43493bb00070980e1874d871f11dbb745a6d8f19f8912b5f7d0c54d820bab8",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_stacked_gibbs.pdf": {
+      "bytes": 46248,
+      "sha256": "dd6fb568e8e9ec62b603aea216a16554dc9728abb1bd8e8fc1185d153d4254c2",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_stacked_gibbs.png": {
+      "bytes": 208265,
+      "sha256": "4006ca2b2d22ce6f2a4e3ed33a4edca5f5a5715d8558dd23c5b348ac9a2469e0",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_temperature.pdf": {
+      "bytes": 27453,
+      "sha256": "7520433ebc2013ed45aea6eb42dc1567fbacd9f5415007ed993b80c0e7832735",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/joint_windows.csv.gz"
+      ]
+    },
+    "figures/front_temperature.png": {
+      "bytes": 127432,
+      "sha256": "b115060892874ecf804a582d95cdb7e0f39ccff58ef2fea9d995c10dc44ceb69",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/joint_windows.csv.gz"
+      ]
+    },
+    "figures/front_tilted.pdf": {
+      "bytes": 46650,
+      "sha256": "f761ac6e78244c9707c7e20be9c2c6fc626feb3ecce29ec7cb22472463b3a63b",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/front_tilted.png": {
+      "bytes": 240169,
+      "sha256": "00effc1106b3b514160d299435dd94faa1c438b8980d19c62603fd81133b4470",
+      "command": "python3 scripts/markov_bound_front_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_fit.py",
+        "scripts/markov_bound_front_plot.py",
+        "src/modular_otoc/markov_front.py"
+      ],
+      "configs": [
+        "configs/markov_bound_fit.json"
+      ],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/joint_windows.csv.gz",
+        "data/threshold_grid.csv.gz"
+      ]
+    },
+    "figures/gibbs_wick_edge.pdf": {
+      "bytes": 28630,
+      "sha256": "f0eed68d5858b1ba9bd6f6ee41d3d635e6bae4e11ab42b626b4188b62daa02b2",
+      "command": "python3 scripts/markov_bound_gibbs_edge.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_edge.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_edge.json"
+      ],
+      "inputs": [
+        "data/gibbs_wick_edge.csv",
+        "data/gibbs_wick_summary.csv"
+      ]
+    },
+    "figures/gibbs_wick_edge.png": {
+      "bytes": 161218,
+      "sha256": "7b68b73884f1c611d4fa6cf65f16cb2b21e6ca95a86c8d4c9253e5407cdd57b3",
+      "command": "python3 scripts/markov_bound_gibbs_edge.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_gibbs_edge.py",
+        "src/modular_otoc/quantum_flow.py"
+      ],
+      "configs": [
+        "configs/markov_bound_gibbs_edge.json"
+      ],
+      "inputs": [
+        "data/gibbs_wick_edge.csv",
+        "data/gibbs_wick_summary.csv"
+      ]
+    },
+    "figures/length_comparison.pdf": {
+      "bytes": 22017,
+      "sha256": "f2409cdc8e26c6b9ca36a8d23a06aa7969b245a27d109b0e8d5476468b76e131",
+      "command": "python3 scripts/markov_bound_summary.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_summary.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/falsification_matrix.csv",
+        "data/synthetic_information.csv"
+      ]
+    },
+    "figures/length_comparison.png": {
+      "bytes": 150262,
+      "sha256": "c35390a64a0de4777f40c7da65179131cc6247c5cc61b55bedb483c08aba4355",
+      "command": "python3 scripts/markov_bound_summary.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_summary.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/falsification_matrix.csv",
+        "data/synthetic_information.csv"
+      ]
+    },
+    "figures/noisy_controls.pdf": {
+      "bytes": 32739,
+      "sha256": "fe264b2407e8654a4db0f0c6494c453bbc1e226052c54c5f7eb67e134bfed7af",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_noisy.csv.gz",
+        "data/noisy_states.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/noisy_controls.png": {
+      "bytes": 202276,
+      "sha256": "b9263b7d6a7b2ad471df9ff8e8511a88ad6a3c9adb1c9dc31d9610c47c725975",
+      "command": "python3 scripts/markov_bound_controls_plot.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_controls_plot.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_noisy.csv.gz",
+        "data/noisy_states.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_NN.pdf": {
+      "bytes": 33669,
+      "sha256": "b6926c8dd0cf354cceafa9dc3e5e721c8f547e41b84a38cf9b585c69e5631232",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_NN.png": {
+      "bytes": 179444,
+      "sha256": "e77f7b4dacb6ba9a07665e037e33d6d44ebef5ece1a78eb2a1d6efc0224219aa",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_PL.pdf": {
+      "bytes": 35424,
+      "sha256": "e180825beb4bdf97cd9d08e0ef0347c7af800736dbd8ea6af0da7fee8154bf38",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_PL.png": {
+      "bytes": 201292,
+      "sha256": "0ee45d99db9339bc6c303c77917f92a39d9be7e2c1fc55ba3e7424c779b0efd0",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_exact_rates.pdf": {
+      "bytes": 29245,
+      "sha256": "bba6dcaedf1007105bc63faa409ceecf12da282a6d92a9724db329898a470240",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_gaussian.csv",
+        "data/static_precision.csv"
+      ]
+    },
+    "figures/static_exact_rates.png": {
+      "bytes": 135931,
+      "sha256": "82bcf3506373f4cc15427274d92948b3285a392e477a8fedcf8a41b46b22dd5d",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_gaussian.csv",
+        "data/static_precision.csv"
+      ]
+    },
+    "figures/static_integrable.pdf": {
+      "bytes": 34217,
+      "sha256": "655055c5a855664c4f945d585dfe86d797b8e69c0b6a8ead6f03cdf08dd4a9a1",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_integrable.png": {
+      "bytes": 161557,
+      "sha256": "2e4518d9b387d109738036b1c9a7328256d10c63b29603cab8bc0a01eecf4193",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_noisy_circuit.pdf": {
+      "bytes": 31904,
+      "sha256": "67b65244a60748445cb0723c4f439b916ba789d88b1b7e8504e5cda4f46c5425",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_noisy_circuit.png": {
+      "bytes": 205671,
+      "sha256": "c7bb6ab6f2851fa2b7287dd345a451ba637a06744cf765f6667ee22426334427",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_tilted.pdf": {
+      "bytes": 32092,
+      "sha256": "7b9b81c2082c7c8d25572e32981e321f8c3c15ae2dd05bc102031bfc263357e6",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "figures/static_tilted.png": {
+      "bytes": 167993,
+      "sha256": "1693ea7c3b3d262a97c252bcee1a5b5fbb5bab32a29e868fbd56be67b1602bdf",
+      "command": "python3 scripts/markov_bound_static.py plot --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_static.py",
+        "scripts/markov_bound_static_analysis.py",
+        "scripts/markov_bound_static_gaussian.py",
+        "scripts/markov_bound_static_precision.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/markov_gaussian.py",
+        "src/modular_otoc/markov_static.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/quantum_flow.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [
+        "configs/markov_bound_static.json"
+      ],
+      "inputs": [
+        "data/static_classical.csv",
+        "data/static_quantum.csv",
+        "data/static_gaussian.csv",
+        "data/static_noisy.csv"
+      ]
+    },
+    "summary.json": {
+      "bytes": 2023,
+      "sha256": "5aa3c608688877fdb7df1698b1b9d8998ac8f3d32b2d4d8cd9e13835475c4d75",
+      "command": "python3 scripts/markov_bound_summary.py --out <output-root>",
+      "sources": [
+        "scripts/markov_bound_diagonal.py",
+        "scripts/markov_bound_summary.py",
+        "src/modular_otoc/bound_io.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "configs": [],
+      "inputs": [
+        "data/dynamic_diagonal.csv.gz",
+        "data/dynamic_noisy.csv.gz",
+        "data/dynamic_gibbs.csv",
+        "data/dynamic_stack.csv.gz",
+        "data/dynamic_ultrahot.csv",
+        "data/front_families.csv",
+        "data/synthetic_information.csv"
+      ]
+    }
+  },
+  "dependency_sha256": {
+    "configs/markov_bound_diagonal.json": "e8424b72d243710ab4a605ed05dd9208e9879219d93f13a9dba8074bb84b0c40",
+    "configs/markov_bound_envelope.json": "0b2b743d5aa568c507cc51d5692c238bd9f03e6bf6cc8c0987ac5cfe0e2f298c",
+    "configs/markov_bound_fit.json": "8cdc6b1c4ebbeb9d88fa5120b731a50fcc26cda4bcd892c1f450632b6da1061d",
+    "configs/markov_bound_fit_sensitivity.json": "e88db32752ed7a48249b5a52feda3d86e94d8f9daa3df24800fdc9a49aba34a2",
+    "configs/markov_bound_gibbs_dynamics.json": "08bf8b621bafbd3ee7cc393295283687bb9eca785bf5591df51b27ccc1391e10",
+    "configs/markov_bound_gibbs_edge.json": "f15f86304090b606c97970cf15079ef5bff5ce033120d64949e8f3e945359f90",
+    "configs/markov_bound_noisy.json": "0b5864d3c8fb3d5d7aa116cfa1b3dd3d9b2bbbc2249b63f40c5ed8caf7d00571",
+    "configs/markov_bound_static.json": "b1d2c4d4a586c1d84bbb784152dd1de6c9944895820aa2c63a845c5868444acd",
+    "configs/markov_bound_ultrahot.json": "567d50258800f450a023e14f04167069c41e3572fa8e89815740d71b1dfddd42",
+    "requirements.txt": "cd438fa2178aea15bb13f6ee41fed7bd535bd131e84863e52e5da7c633d5e02b",
+    "scripts/markov_bound_controls_plot.py": "cfc2432c3e939ecfc34ce58f78543fd91a887ac7950371d94f8de497757c54d5",
+    "scripts/markov_bound_diagonal.py": "2422eec0154a6304d351db9967a3011b1172258ba2a2cb23e211a7587b7cd1cc",
+    "scripts/markov_bound_envelope.py": "d70c25561a7faf09f0ec9fac1e545ac9db0559622b4063d3505cd325695f90d8",
+    "scripts/markov_bound_fit.py": "8d74b0912dd6635ffa64c06c402132bf43589c01a61b92ee3e9467572f7bf4de",
+    "scripts/markov_bound_front_plot.py": "2218880a85f6e864764ba1b05cd22f431aaad581e73bef46cd2702156967e8c1",
+    "scripts/markov_bound_front_sensitivity.py": "9f060a1c5d43583b67cbeb9073d48fd2efbf27891300bbdb9875984a14e5bb1e",
+    "scripts/markov_bound_gibbs_contours.py": "2e347fc031dfc73701dd0dc47a43a6c4d2eee626760a01597186b270c37882f5",
+    "scripts/markov_bound_gibbs_dynamics.py": "61ce3454d25fe562bcb0e311e899b334e405f755fb41e609709667d22f256b23",
+    "scripts/markov_bound_gibbs_edge.py": "e2690747421cf3ee2eecdeb1effd1b3e30bb96fd783b8f559d4141dd4d38dbd1",
+    "scripts/markov_bound_noisy.py": "59994ae810031194ae30970e9b37c189321b01885be25f9005fa76f60af4ec63",
+    "scripts/markov_bound_reproduce.py": "05b67b8acd0c6deab6f1f3a82a29f3f511a6e43112d331147d5e25fc1c64d4f7",
+    "scripts/markov_bound_static.py": "04732be6566c0a0b6788326cf3b5ea65804e3a3d846249d5f2c92446d09ae400",
+    "scripts/markov_bound_static_analysis.py": "c7fa7fd499a2b8638db9987ebb3c088cf2c7151a759abf72fd1316fb61a333e3",
+    "scripts/markov_bound_static_gaussian.py": "d76db32c0faa791086b4b89d73b3f9480fd2a98da9f0cf9ec770247220a3ca82",
+    "scripts/markov_bound_static_precision.py": "42ee8bf54ede3d73f46fe2bd5961e8c927aea3e3f0e955d9b11a64c2a1dddce2",
+    "scripts/markov_bound_summary.py": "13af65b1478627f3c2ecb2d14ff259cb8dbbe66a0d44c93c8b2ac7f8faedcd58",
+    "scripts/markov_bound_ultrahot.py": "414c4349db193b40de88c7fee9df6272e1b7062f75a2850246276cea523b2ec8",
+    "scripts/markov_bound_verify.py": "ea4dfccd7e49a1b09245d7efd6f0901b39df0bedb2ac44d92e37b6298036b0c0",
+    "scripts/transition_manifest.py": "5870d41214a9858fe23b8e0b8b8efc516a35e929b1fdd70c7a8878a6595a4666",
+    "src/modular_otoc/bound_io.py": "55227e4893de8f377179e9a749922561893b492118218c9fac80b9b948fe4a42",
+    "src/modular_otoc/bulk.py": "967b98ff2f8ff075c8c945960770c7ab1ffc9d4935f2a498fd8a155689ce3338",
+    "src/modular_otoc/dynamics.py": "9451af441b1cc6a4cdbb8858fb9f0d6b987bd460c52c9990df4c6d5d54112ff9",
+    "src/modular_otoc/markov_front.py": "7c986814b70257a169b420a021c485ece4d8ff7c984a2903acf6979f5a918428",
+    "src/modular_otoc/markov_gaussian.py": "2c21b7f4bc9f82db1db890f25443c4127fd8130f65ada4f1acd3f30636138f8b",
+    "src/modular_otoc/markov_static.py": "85c26b6abe2c784017d5737bf92945584e43bafb98f16c69837f00445e34786b",
+    "src/modular_otoc/nn_strings.py": "55216e6407fadb9e2e3f76cf71e8f3030a6f96cf75cd729795171682e8b2d8f0",
+    "src/modular_otoc/noisy_chain.py": "2fca24f9c06c70ec42d00357b580404faffbc1ead585ae702c1b490e56732a47",
+    "src/modular_otoc/probabilities.py": "38c1fb00f2635690648ff8c08ed824d0aeb77d92567c558ae3c07745848c94a4",
+    "src/modular_otoc/quantum_flow.py": "b82ce31c21971c2652ecbfe166f354a6e51b960e7294eeabacb04141dfbcdad8",
+    "src/modular_otoc/statics.py": "f5dc8251f770ef42bd6510ede7a092129c6d08cc4d6cbfad697b1eebb13a1e66"
+  },
+  "numerical_verification": {
+    "counts": {
+      "certified_gibbs_brackets": 60,
+      "dynamic_diagonal.csv.gz": 116748,
+      "dynamic_gibbs.csv": 44714,
+      "dynamic_noisy.csv.gz": 7396,
+      "dynamic_stack.csv.gz": 5124,
+      "dynamic_ultrahot.csv": 912,
+      "exact_rate_rows": 1246,
+      "falsification_rows": 735,
+      "synthetic_signals.csv.gz": 15488,
+      "threshold_rows": 74892
+    },
+    "residual_maxima": {
+      "imaginary_trace": 1.0835082830951137e-14,
+      "signed_trace_identity": 8.659739592076221e-15
+    }
+  }
+}
