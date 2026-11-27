@@ -17,14 +17,10 @@
 On the support of a positive state, define $`K=-\log\rho`$ and $`W(s)=\rho^{is}W\rho^{-is}`$. For Hermitian local contractions $`W,V`$, we retain the signed quantities
 
 ```math
-\begin{aligned}
- {\cal O}&=\operatorname{Tr}[\rho^{1/4}W(s)\rho^{1/4}V\rho^{1/4}W(s)\rho^{1/4}V],\\
- a_U&=\operatorname{Tr}[\sqrt\rho\,U\sqrt\rho\,U], \qquad B_0=\Re{\cal O}(0),\\
- F_{\rm conn}&={\cal O}-a_W a_V,\quad G_F=-\Re F_{\rm conn},\quad
- G_\Delta=B_0-\Re{\cal O},\quad D=G_\Delta/B_0,\\
- C&=\tfrac12\operatorname{Tr}\rho[W(s),V]^\dagger[W(s),V].
-\end{aligned}
+{\cal O}=\operatorname{Tr}[\rho^{1/4}W(s)\rho^{1/4}V\rho^{1/4}W(s)\rho^{1/4}V],\qquad a_U=\operatorname{Tr}[\sqrt{\rho}\,U\sqrt{\rho}\,U].
 ```
+
+Write $`B_0=\Re{\cal O}(0)`$ for the baseline and $`F_{\rm conn}={\cal O}-a_Wa_V`$ for the connected OTOC. We measure $`G_F=-\Re F_{\rm conn}`$, $`G_\Delta=B_0-\Re{\cal O}`$, $`D=G_\Delta/B_0`$ and the squared commutator $`C=\tfrac12\operatorname{Tr}\rho[W(s),V]^\dagger[W(s),V]`$.
 
 The regulated trace is real by conjugation and cyclicity. We retain the numerical imaginary residual. The primary signal is $`G_F`$. Its static offset is $`a_Wa_V-B_0`$; for all times $`G_F(s)=G_F(0)+G_\Delta(s)`$. We fit the opposite sign as a separate control and never fold a sign change into growth. The saved raw data recover $`F_{\rm conn}(0)`$ and $`B_0`$ separately. When $`B_0`$ is resolved and positive, $`G_\Delta=B_0D`$. If both factors decay exponentially in distance at fixed time, their inverse lengths add. That algebra imposes no such exponential form. In the noncommuting models we check each sign directly. For example, a centered transverse pair at $`L=8,\beta=2,x=5,s=2`$ gives $`G_\Delta=-.05766`$.
 

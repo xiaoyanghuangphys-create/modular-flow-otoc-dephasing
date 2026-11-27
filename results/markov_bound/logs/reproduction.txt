@@ -21,3 +21,42 @@ One timed run took 36.69 s. 1,439 physical rows, 3,612 sampled thresholds,
 70/70 scientific artifacts were byte-identical across the two smoke runs.
 Each of the 19 smoke PDFs was rasterized with Poppler and each PNG decoded.
 For the full reference figures, all 23 PDF/PNG pairs were rendered and inspected.
+
+Full clean reproduction
+
+A clean local clone at scientific revision 8debbad95cac34ecbc7e42fea67bdb5f3b667f37
+ran the following commands from the reproduction driver in order. FRESH was an
+initially empty directory. The full smoke-and-release verifier was added after
+this scientific checkpoint and was run separately on FRESH. Seconds include
+process startup on this machine.
+
+python3 scripts/markov_bound_fit.py --calibration-only --out FRESH             0.74 s
+python3 scripts/markov_bound_static.py quantum --out FRESH                    76.85 s
+python3 scripts/markov_bound_static.py classical --out FRESH                   6.79 s
+python3 scripts/markov_bound_static.py gaussian --out FRESH                    4.03 s
+python3 scripts/markov_bound_static.py precision --out FRESH                   6.03 s
+python3 scripts/markov_bound_diagonal.py --out FRESH                          41.90 s
+python3 scripts/markov_bound_noisy.py --out FRESH                             51.04 s
+python3 scripts/markov_bound_static.py fit --out FRESH                        10.38 s
+python3 scripts/markov_bound_static.py plot --out FRESH                       17.63 s
+python3 scripts/markov_bound_gibbs_dynamics.py --out FRESH                   365.05 s
+python3 scripts/markov_bound_ultrahot.py --out FRESH                          35.16 s
+python3 scripts/markov_bound_gibbs_contours.py --out FRESH                     1.42 s
+python3 scripts/markov_bound_gibbs_edge.py --out FRESH                         6.97 s
+python3 scripts/markov_bound_envelope.py --out FRESH                           0.73 s
+python3 scripts/markov_bound_fit.py --out FRESH                               24.76 s
+python3 scripts/markov_bound_front_sensitivity.py --out FRESH                  3.37 s
+python3 scripts/markov_bound_front_plot.py --out FRESH                        11.39 s
+python3 scripts/markov_bound_controls_plot.py --out FRESH                      3.40 s
+python3 scripts/markov_bound_summary.py --out FRESH                            1.92 s
+
+Total for the 19 scientific generation steps: 669.57 s.
+All 78 regenerated scientific artifacts were byte-identical to the checkout and
+the release: 31 data tables, 23 PNGs, 23 PDFs and summary.json. No missing or
+additional scientific artifacts. Dynamics contained 174,894 physical samples.
+
+python3 scripts/markov_bound_verify.py --out FRESH
+cmp results/markov_bound/manifest.json FRESH/manifest.json
+python3 scripts/markov_bound_verify.py --check
+Static rates independently verified on 1,246 rows. Checked 74,892 sampled
+thresholds, including censored cases, directly against the archived signed data.
