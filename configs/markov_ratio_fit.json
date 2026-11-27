@@ -1,0 +1,23 @@
+{
+  "archive": "Recompute the source raw signed series with the immutable markov_bound_fit.json selection, training and holdout rules; also save all-eligible-cell estimates.",
+  "physical_windows": [[0.25,2],[0.5,4],[1,6]],
+  "modular_windows": [[0.25,2],[0.5,4],[1,6],[2,12]],
+  "ray_physical_windows": [[1.5,3],[2,4],[3,5]],
+  "ray_modular_windows": [[1.5,3],[2,4],[3,5]],
+  "ray_definition": "v=x/t or x/s respectively, on the corresponding native sampling grid. Apply physical inclusion 0.25<=t<=6 or modular 0.25<=s<=12 before ray masks.",
+  "distance_windows": [[2,5],[3,6],[4,7],[5,8],[6,9],[7,10]],
+  "bands": [[1e-6,1e-2],[1e-5,1e-1],[1e-8,1e-4],[1e-7,1e-3]],
+  "signals": ["G_F","G_delta","D","C","minus_G_F","minus_G_delta"],
+  "floor_factor": 10,
+  "common_policy": "For positive-beta matched grids, intersect resolved first in-band coordinate runs across all represented temperatures (common_grid) and across 0<beta<=0.1 (common_hot), separately by L, probe, placement, native clock and band. Require three temperatures; compare only coordinates observed at every member. Skip both opposite signed controls for common intersections. Missing members are reported.",
+  "common_scope": "Primary centered XX/ZZ; physical and modular time windows and physical ray windows; 1e-5..1e-1 and 1e-7..1e-3 bands.",
+  "data_splits": "The exploratory length is the original plane trained on >=3 eligible distances, >=3 temporal samples each; hold out largest active x and ceil(last quarter) at each other x. Also save the descriptive all-cell plane, deterministic conditional least-squares SE and numerical-floor coefficient sensitivity. Record exact training/heldout coordinates as per-x run-length coded native-grid time indices.",
+  "genuine_protocol": "Exact markov_bound_fit.json physical-clock windows and distance selections all/omit nearest/inner four/outer four, requiring both original bands at the two largest measured sizes after contour gates. Finite beta physical fits in actual modular time; independent infinite-temperature physical flow in t only. Register separately from exploratory sliding quartets, common masks and ray selections.",
+  "local_policy": "Nearest x and adjacent native time differences on positive resolved cells below 0.1 on centered XX/ZZ grids; retain floor bounds, mixed derivatives on intact rectangles. Fixed native time fits and ray interpolation on rising, resolved bracketing samples.",
+  "ray_velocities": [1.5,2,2.5,3,3.5,4,4.5,5],
+  "ray_rate": "At specified v and x, interpolate log G at t=x/v using adjacent resolved samples. Record -log G/t, its same-x velocity derivative, physical spatial log difference and bracketing width, with finite-distance drift.",
+  "synthetic": {"seed":390714,"known_kappa":0.55,"known_lambda":1.7,"static_xi":[1,3],"controls":["separable","curved quadratic ray"]},
+  "figure_temperatures": [0.000001,0.2,0.7,2],
+  "figure_band": [1e-5,0.1],
+  "figure_distance": [4,7]
+}
