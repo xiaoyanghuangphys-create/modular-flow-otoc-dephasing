@@ -41,3 +41,16 @@ def orbit_constraint(prob, A, B):
     imaginary_time = np.exp(logsumexp(lw+logcosh))
     return dict(baseline=float(np.exp(log_base)), affinity_ab=affinity_ab,
                 imaginary_time=float(imaginary_time), chi_reg=float(mass @ (delta**2)))
+
+
+def quotient_information(prob, A, B):
+    """I(row:column | XOR orbit) for distinct, independent, nonzero flips."""
+    from .dynamics import orbit_representatives
+    from .statics import relative_entropy
+    if A == B or min(A,B) <= 0 or max(A,B) >= len(prob):
+        raise ValueError("A and B must generate a four-point orbit")
+    rep=orbit_representatives(len(prob), A, B)
+    cells=np.stack([prob[rep],prob[rep^A],prob[rep^B],prob[rep^A^B]],axis=1).reshape(-1,2,2)
+    mass=cells.sum(axis=(1,2),keepdims=True)
+    product=cells.sum(axis=1,keepdims=True)*cells.sum(axis=2,keepdims=True)/mass
+    return relative_entropy(cells,product)

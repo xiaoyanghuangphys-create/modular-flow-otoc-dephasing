@@ -1,9 +1,9 @@
 {
-  "seconds": 24.921266208,
-  "peak_rss_mib": 856.96875,
+  "seconds": 30.876509167,
+  "peak_rss_mib": 827.140625,
   "python": "3.9.6",
   "numpy": "2.0.2",
   "seed": null,
   "states": 7,
-  "rows": 90
+  "rows": 132
 }

@@ -1,6 +1,5 @@
 """Geometries, product references and phase diagnostics for global even-sector strings."""
 from dataclasses import dataclass
-import math
 
 import numpy as np
 
@@ -23,10 +22,12 @@ class Probe:
         return interval_mask(self.w0,self.w1), interval_mask(self.v0,self.v1)
 
 
-def geometries(length, boundary=False, fixed_union=6):
+def geometries(length, boundary=False, fixed_union=6, min_padding=1):
     """r indexes one segment of the 3r hull; fixed-union control instead uses r=0."""
+    if min_padding < 1:
+        raise ValueError("centered strings require positive exterior padding")
     for place in (("center","left") if boundary else ("center",)):
-        for r in range(1, (length-3)//3 + 1):
+        for r in range(1, (length-1-2*min_padding)//3 + 1):
             n=3*r
             middle=(n+1)//2
             families = [
@@ -39,7 +40,7 @@ def geometries(length, boundary=False, fixed_union=6):
             x=(length-1-n)//2 if place=="center" else 0
             for name, endpoints in families:
                 yield Probe(name,place,r,*(x+v for v in endpoints))
-        if fixed_union + 3 <= length:
+        if fixed_union + 1 + 2*min_padding <= length:
             x = (length-1-fixed_union)//2 if place=="center" else 0
             for k in range(fixed_union+1):
                 u = (fixed_union+k)//2

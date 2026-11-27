@@ -2,7 +2,6 @@
 import argparse
 import csv
 import json
-import os
 import platform
 import resource
 import sys
@@ -100,7 +99,7 @@ def run(config,out):
         # Geometries occasionally coincide (e.g. a single-cut interlaced/nested control).
         cache={}
         count=0
-        for pair in geometries(length,p in cfg["boundary_noise"],cfg["fixed_union"]):
+        for pair in geometries(length,p in cfg["boundary_noise"],cfg["fixed_union"],cfg["padding_at_center"]):
             a,b=pair.masks
             is_detail=(length==cfg["detail"]["L"] and alpha in cfg["detail"]["alphas"] and
                        p in cfg["detail"]["noise"] and pair.placement=="center")

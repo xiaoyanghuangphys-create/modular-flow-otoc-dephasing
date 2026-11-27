@@ -27,3 +27,16 @@ def test_four_corner_affinity_constraints(masks):
     assert abs(v["imaginary_time"]-v["affinity_ab"])<3e-15
     upper=16*np.arccosh(max(v['affinity_ab']/base,1))**2
     assert v["chi_reg"]<=upper+1e-12
+
+
+def test_unnormalized_curvature_bound_without_a_probability_floor():
+    from modular_otoc.transition_information import quotient_information
+    from modular_otoc.dynamics import PairSpectrum
+    for p in [.012,.082,.2,.48]:
+        prob=probabilities(9,p,1.75)
+        for A,B in [(1,2),(7,12),(37,90),(127,62),(6,25)]:
+            spec=PairSpectrum.from_probabilities(prob,A,B)
+            I=quotient_information(prob,A,B)
+            gap=affinity(prob,A^B)-spec.baseline
+            assert spec.baseline*spec.chi_reg <= 32*gap+4e-13
+            assert gap<=2*(I/8)**.25+4e-13
