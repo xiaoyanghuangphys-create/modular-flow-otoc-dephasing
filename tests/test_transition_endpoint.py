@@ -74,3 +74,43 @@ def test_bilinear_fourth_moment():
     assert bilinear_excess([[1.]]) == -2.
     np.testing.assert_allclose(bilinear_characteristic(m,2.),np.mean(np.cos(2*xs/np.sqrt(np.mean(xs**2)))),atol=1e-15)
     assert 0 < continuum_excess(2.) <= 6
+
+
+def corner_ratio_bounds(r, alpha):
+    """Bounds up to roundoff on B_r / (4 h^2 J(r+1)^2) for 1 < alpha < 2."""
+    h = (alpha-1) * r**(alpha-1) / 2
+    c = 3**(1-alpha)
+    last = min(2*r-2, int(np.ceil(30*h/c + 16)))
+    offsets = np.arange(last+1)
+    distance = (r+1+offsets[:-1]).astype(float)
+    # -log[J(d+1)/J(d)] / 2 equals the sum of independent long-bond costs.
+    # Retaining two terms in the log expansion bounds this sum from below.
+    lower = zeta(alpha, distance+1) + zeta(2*alpha, distance+1)/2
+    upper = lower + zeta(3*alpha, distance+1)/(3*(1-(distance+1)**(-alpha)))
+    multiplicity = np.minimum(offsets+1, 2*r-1-offsets)
+
+    def ratio(cost):
+        squared_coupling_ratio = np.exp(-4*np.r_[0., np.cumsum(cost)])
+        return 4*np.sum(multiplicity*squared_coupling_ratio)/h**2
+
+    tail = 0.
+    if last < 2*r-2:
+        one_minus_q = -np.expm1(-2*c/h)
+        tail = (4/h**2 * np.exp(-2*c*(last+1)/h)
+                * (1+(last+1)*one_minus_q)/one_minus_q**2)
+    return ratio(upper), ratio(lower)+tail
+
+
+def test_subquadratic_corner_ratio():
+    # Compare independent neighboring-coupling sums against the production
+    # products where an O(r) enumeration fits. Exponentially small J cancels.
+    for alpha in [1.25, 1.75]:
+        r = 16384
+        h = (alpha-1) * r**(alpha-1) / 2
+        log_j = bulk_log_couplings(3*r,alpha)
+        log_b = disjoint_block_log_coefficient(log_j,r)
+        exact = np.exp(log_b - np.log(4) - 2*np.log(h) - 2*log_j[r+1])
+        np.testing.assert_allclose(corner_ratio_bounds(r,alpha),exact,rtol=1e-10)
+    # Only separations near the facing endpoints contribute at these radii.
+    np.testing.assert_allclose(corner_ratio_bounds(2**48,1.25),1.003912612797,rtol=1e-10)
+    np.testing.assert_allclose(corner_ratio_bounds(2**18,1.75),1.019334294174,rtol=1e-10)
