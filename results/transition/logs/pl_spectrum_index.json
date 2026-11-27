@@ -1,0 +1,26 @@
+{
+  "format": "signed-orbits-f64le-v1",
+  "field_order": [
+    "phase",
+    "state_weight",
+    "regulated_weight"
+  ],
+  "float_format": "IEEE754 binary64 little endian",
+  "orientation_order": "all ascending orbit representatives, then opposite orientations in same order",
+  "hash": "sha256 of concatenated fields; exact float bits including signed zero",
+  "rows": {
+    "main": 4556,
+    "extension": 132
+  },
+  "states": 167,
+  "distinct_state_mask_pairs": 4024,
+  "signed_atoms_including_duplicate_cases": 657812992,
+  "uncompressed_field_bytes": 15787511808,
+  "verified_detailed_archives": 500,
+  "elapsed_seconds": 57.254973457999995,
+  "peak_rss_MiB": 773.1875,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "Darwin arm64",
+  "seed": null
+}
