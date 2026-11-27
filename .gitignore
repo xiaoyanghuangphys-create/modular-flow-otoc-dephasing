@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+.mplconfig/
+*.egg-info/
+build/
+dist/
+results/.static-cache/
+results/.dyn-checkpoints/
