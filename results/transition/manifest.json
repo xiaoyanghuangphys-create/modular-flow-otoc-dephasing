@@ -1,0 +1,969 @@
+{
+  "format_version": 1,
+  "release_root": "results/transition",
+  "path_convention": "Artifact paths are relative to the release root. Configurations, Python sources, requirements.txt and results/data/static_crossings.csv are repository-relative.",
+  "environment": "Use requirements.txt and run each command from the repository root. Commands use their default committed configurations.",
+  "legacy_input_manifest": {
+    "results/data/static_crossings.csv": "results/manifest.json#/datasets/static_crossings.csv"
+  },
+  "processing_order": [
+    "nn_data",
+    "nn_plot",
+    "static",
+    "crossings",
+    "matched_flow",
+    "static_plot",
+    "endpoint",
+    "endpoint_plot",
+    "bounds",
+    "pl",
+    "pl_sizes",
+    "pl_fits",
+    "pl_plot",
+    "pl_spectrum_index"
+  ],
+  "steps": {
+    "nn_data": {
+      "command": "python3 scripts/transition_nn.py data",
+      "driver": "scripts/transition_nn.py",
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_nn.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "requires": []
+    },
+    "nn_plot": {
+      "command": "python3 scripts/transition_nn.py plot",
+      "driver": "scripts/transition_nn.py",
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_nn.py",
+        "src/modular_otoc/nn_strings.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "requires": [
+        "data/nn_cmi.csv",
+        "data/nn_geometry.csv",
+        "data/nn_lengths.csv",
+        "data/nn_space.csv",
+        "data/nn_thresholds.csv",
+        "data/nn_time.csv"
+      ]
+    },
+    "static": {
+      "command": "python3 scripts/transition_static.py",
+      "driver": "scripts/transition_static.py",
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_static.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py"
+      ],
+      "requires": []
+    },
+    "crossings": {
+      "command": "python3 scripts/transition_comparison.py static",
+      "driver": "scripts/transition_comparison.py",
+      "configs": [
+        "configs/transition_comparison.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_comparison.py",
+        "scripts/transition_static.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py",
+        "src/modular_otoc/transition_information.py"
+      ],
+      "requires": []
+    },
+    "matched_flow": {
+      "command": "python3 scripts/transition_comparison.py dynamic",
+      "driver": "scripts/transition_comparison.py",
+      "configs": [
+        "configs/transition_comparison.json"
+      ],
+      "prerequisites": [
+        "data/comparison_brackets.csv"
+      ],
+      "sources": [
+        "scripts/transition_comparison.py",
+        "scripts/transition_static.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py",
+        "src/modular_otoc/transition_information.py"
+      ],
+      "requires": [
+        "data/comparison_brackets.csv"
+      ]
+    },
+    "static_plot": {
+      "command": "python3 scripts/transition_static_plot.py",
+      "driver": "scripts/transition_static_plot.py",
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_static_plot.py"
+      ],
+      "requires": [
+        "data/comparison_brackets.csv",
+        "data/comparison_flow.csv",
+        "data/comparison_order.csv",
+        "data/static_flow_control.csv",
+        "data/static_information.csv"
+      ]
+    },
+    "endpoint": {
+      "command": "python3 scripts/transition_endpoint.py data",
+      "driver": "scripts/transition_endpoint.py",
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_endpoint.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/string_endpoint.py"
+      ],
+      "requires": []
+    },
+    "endpoint_plot": {
+      "command": "python3 scripts/transition_endpoint.py plot",
+      "driver": "scripts/transition_endpoint.py",
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_endpoint.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/string_endpoint.py"
+      ],
+      "requires": [
+        "data/endpoint_disjoint.csv",
+        "data/endpoint_overlap.csv",
+        "data/endpoint_precision.csv"
+      ]
+    },
+    "bounds": {
+      "command": "python3 scripts/transition_bounds.py",
+      "driver": "scripts/transition_bounds.py",
+      "configs": [
+        "configs/transition_bounds.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_bounds.py",
+        "scripts/transition_static.py",
+        "src/modular_otoc/bulk.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/statics.py",
+        "src/modular_otoc/transition_information.py"
+      ],
+      "requires": []
+    },
+    "pl": {
+      "command": "python3 scripts/transition_pl.py",
+      "driver": "scripts/transition_pl.py",
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_pl.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/string_probes.py"
+      ],
+      "requires": []
+    },
+    "pl_sizes": {
+      "command": "python3 scripts/transition_pl_sizes.py",
+      "driver": "scripts/transition_pl_sizes.py",
+      "configs": [
+        "configs/transition_pl_sizes.json"
+      ],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_pl_sizes.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py",
+        "src/modular_otoc/string_probes.py"
+      ],
+      "requires": []
+    },
+    "pl_fits": {
+      "command": "python3 scripts/transition_pl_fits.py",
+      "driver": "scripts/transition_pl_fits.py",
+      "configs": [],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_pl_fits.py"
+      ],
+      "requires": [
+        "data/pl_curves.npz",
+        "data/pl_size_extension.csv",
+        "data/pl_summary.csv"
+      ]
+    },
+    "pl_plot": {
+      "command": "python3 scripts/transition_pl_plot.py",
+      "driver": "scripts/transition_pl_plot.py",
+      "configs": [],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_pl_plot.py"
+      ],
+      "requires": [
+        "data/pl_arrivals.csv",
+        "data/pl_curves.npz",
+        "data/pl_size_extension.csv",
+        "data/pl_spectra.npz",
+        "data/pl_summary.csv",
+        "results/data/static_crossings.csv"
+      ]
+    },
+    "pl_spectrum_index": {
+      "command": "python3 scripts/transition_spectra.py",
+      "driver": "scripts/transition_spectra.py",
+      "configs": [],
+      "prerequisites": [],
+      "sources": [
+        "scripts/transition_spectra.py",
+        "src/modular_otoc/dynamics.py",
+        "src/modular_otoc/probabilities.py"
+      ],
+      "requires": [
+        "data/pl_size_extension.csv",
+        "data/pl_spectra.npz",
+        "data/pl_summary.csv"
+      ]
+    }
+  },
+  "artifacts": {
+    "data/nn_geometry.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 122,
+      "sha256": "953b0d4546918d896266acb083310fd1fe95d46729a0f305f0b432e4d7ce8977"
+    },
+    "data/nn_time.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 342044,
+      "sha256": "cf4c333b4e7c9b8894db268594ee689f630416deab757d72d97412ab031e1079"
+    },
+    "data/nn_space.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 417555,
+      "sha256": "229e688615319ddac9217feddbc79199b5ea5356081bb39bf88d13b797ef02a1"
+    },
+    "data/nn_lengths.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 5103,
+      "sha256": "002fd6d6ebc82112a5909ae41e614ee46e22cf5e2b1a525f8a3825caa1049c80"
+    },
+    "data/nn_thresholds.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 61079,
+      "sha256": "1891919a695b5506110a3b26cf7306fd332766c550ec70ae509faa7c559aae6a"
+    },
+    "data/nn_cmi.csv": {
+      "step": "nn_data",
+      "command": "python3 scripts/transition_nn.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 30615,
+      "sha256": "cecbad7c70f7385d890344517866a0b3ab7e00d44928624344a8f2afd517b380"
+    },
+    "figures/nn_geometry.png": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_geometry.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 41328,
+      "sha256": "65e51c092ff4bbcb1a39b4c94121e5f69864378f1dee4863120c71c4620eb3cb"
+    },
+    "figures/nn_geometry.pdf": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_geometry.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 19959,
+      "sha256": "3907402bda0b882c1b1c37beb8d08087699f8ee590c8a595bc34897dcf117dff"
+    },
+    "figures/nn_signals.png": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_time.csv",
+        "data/nn_space.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 253381,
+      "sha256": "1d6a2e82a458c4a8df88fef66fb0d8068ddb0ec059d0b47419c746bf147a818a"
+    },
+    "figures/nn_signals.pdf": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_time.csv",
+        "data/nn_space.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 30010,
+      "sha256": "ebea3a226ce886ea4be207918e260b13c88632af5d2a01168ee7fb2b81a6d172"
+    },
+    "figures/nn_scales.png": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_lengths.csv",
+        "data/nn_thresholds.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 284600,
+      "sha256": "7d805ef8193119558a0ce89548e8da57cc64c116a9c8e6298edb5ee5fd1a6e27"
+    },
+    "figures/nn_scales.pdf": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_lengths.csv",
+        "data/nn_thresholds.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 34094,
+      "sha256": "fb4e141f6e9a6e20db70591df4e09008da64acdd345ada709f4c9d16172f5850"
+    },
+    "figures/nn_collapse.png": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_space.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 274372,
+      "sha256": "40f8c47d2dc4cc6f780ae0aaa783c19e01a460ef349203c2a930259ff14b43c3"
+    },
+    "figures/nn_collapse.pdf": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_space.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 45873,
+      "sha256": "4d4a36538a2857b0faa94419350fd22fa40a020542dcc3d51b87b65417524025"
+    },
+    "figures/nn_cmi.png": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_cmi.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 139475,
+      "sha256": "4d39ca6100bc9dc59357485972a521a40ce254efbf44312ef75c3fbd48fef27c"
+    },
+    "figures/nn_cmi.pdf": {
+      "step": "nn_plot",
+      "command": "python3 scripts/transition_nn.py plot",
+      "inputs": [
+        "data/nn_cmi.csv"
+      ],
+      "configs": [
+        "configs/transition_nn.json"
+      ],
+      "bytes": 24613,
+      "sha256": "846b56b80728235779fca0b00311b81f9c76fc5aad41210f09946d7045693219"
+    },
+    "data/static_order.csv": {
+      "step": "static",
+      "command": "python3 scripts/transition_static.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 97810,
+      "sha256": "789d0c092eb1b0a7a82669620da36940ed5e5e5e8ce701a0ef073aea7d7d5579"
+    },
+    "data/static_information.csv": {
+      "step": "static",
+      "command": "python3 scripts/transition_static.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 109095,
+      "sha256": "326e4b87712a40176f48f6a1c152b81d2a15bacdb3b691f5e7f8feae9e364f11"
+    },
+    "data/static_flow_control.csv": {
+      "step": "static",
+      "command": "python3 scripts/transition_static.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 108070,
+      "sha256": "87027ab145f10aa2d2c81c43754398ffc46c6313738c65e02aef8a1cdaeaaf8d"
+    },
+    "data/static_tail_fits.csv": {
+      "step": "static",
+      "command": "python3 scripts/transition_static.py",
+      "inputs": [
+        "data/static_information.csv"
+      ],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 45710,
+      "sha256": "0208e8d33334113a914d95c3527eba2a4b510aa548807bb7dc44c09898e2f069"
+    },
+    "data/comparison_order.csv": {
+      "step": "crossings",
+      "command": "python3 scripts/transition_comparison.py static",
+      "inputs": [],
+      "configs": [
+        "configs/transition_comparison.json"
+      ],
+      "bytes": 9630,
+      "sha256": "cfcfc0f8fb75b27fcf008d66df05f0b4f012834146038e86436eeaf0ead136df"
+    },
+    "data/comparison_brackets.csv": {
+      "step": "crossings",
+      "command": "python3 scripts/transition_comparison.py static",
+      "inputs": [
+        "data/comparison_order.csv"
+      ],
+      "configs": [
+        "configs/transition_comparison.json"
+      ],
+      "bytes": 913,
+      "sha256": "f02cf41c9053eb85f64b5c89e870adc1982736881fdba03e9d73653a645f60fe"
+    },
+    "data/comparison_flow.csv": {
+      "step": "matched_flow",
+      "command": "python3 scripts/transition_comparison.py dynamic",
+      "inputs": [],
+      "configs": [
+        "configs/transition_comparison.json"
+      ],
+      "bytes": 156660,
+      "sha256": "27dec6fc5e023ffeed7a7c1e750a11151665a6be7c01a96c9e1bfa5efb5495b8"
+    },
+    "figures/static_information.png": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/static_information.csv"
+      ],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 202451,
+      "sha256": "5fb00abaed18a4fdec9fd01bd17cda5a1adfe85a26d141ab8a8712df8fa74acd"
+    },
+    "figures/static_information.pdf": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/static_information.csv"
+      ],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 34809,
+      "sha256": "9dbf184fe8bcab4277f19647852f151ec18b3a01f4f59511bdb7dfa52243992f"
+    },
+    "figures/static_flow_control.png": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/static_flow_control.csv"
+      ],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 99426,
+      "sha256": "c91a49f535d430c36566af95aac7ffd2b3b660d84d4957af09491c78affe50d7"
+    },
+    "figures/static_flow_control.pdf": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/static_flow_control.csv"
+      ],
+      "configs": [
+        "configs/transition_static.json"
+      ],
+      "bytes": 23122,
+      "sha256": "7335d836a03aa4a29233fd03bbaee8371ed54fbae06888084fba70ddfb2627ee"
+    },
+    "figures/comparison_crossings.png": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/comparison_order.csv",
+        "data/comparison_brackets.csv",
+        "data/comparison_flow.csv"
+      ],
+      "configs": [
+        "configs/transition_comparison.json",
+        "configs/transition_static.json"
+      ],
+      "bytes": 467034,
+      "sha256": "75ec4413bdc6dcac16a82bee3bebe0bc0912f58ab3abb3aa334f3f6ae1d19a6a"
+    },
+    "figures/comparison_crossings.pdf": {
+      "step": "static_plot",
+      "command": "python3 scripts/transition_static_plot.py",
+      "inputs": [
+        "data/comparison_order.csv",
+        "data/comparison_brackets.csv",
+        "data/comparison_flow.csv"
+      ],
+      "configs": [
+        "configs/transition_comparison.json",
+        "configs/transition_static.json"
+      ],
+      "bytes": 50608,
+      "sha256": "a20c1be44fcb73733e631c23333445ef6b92392df44609a058e174e9217cacab"
+    },
+    "data/endpoint_overlap.csv": {
+      "step": "endpoint",
+      "command": "python3 scripts/transition_endpoint.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "bytes": 6356,
+      "sha256": "600ceb52e378112ccf6d674505f3b9d07027388099c06d0238c7ddea1d541dad"
+    },
+    "data/endpoint_disjoint.csv": {
+      "step": "endpoint",
+      "command": "python3 scripts/transition_endpoint.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "bytes": 10444,
+      "sha256": "8ddce82c6568222ab6c64d62096254005a5896f540da3cf12df8c529183ff07a"
+    },
+    "data/endpoint_precision.csv": {
+      "step": "endpoint",
+      "command": "python3 scripts/transition_endpoint.py data",
+      "inputs": [],
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "bytes": 14851,
+      "sha256": "5702d768a7eb3e647dd05e6c0ccbc4c3c18eab717f5c442e1ef5b926afc2a4d7"
+    },
+    "figures/endpoint_scaling.png": {
+      "step": "endpoint_plot",
+      "command": "python3 scripts/transition_endpoint.py plot",
+      "inputs": [
+        "data/endpoint_overlap.csv",
+        "data/endpoint_disjoint.csv",
+        "data/endpoint_precision.csv"
+      ],
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "bytes": 238067,
+      "sha256": "52e54075159fda53f6a2617de515882ceabe963b061bb440d98d6d51301cbe3c"
+    },
+    "figures/endpoint_scaling.pdf": {
+      "step": "endpoint_plot",
+      "command": "python3 scripts/transition_endpoint.py plot",
+      "inputs": [
+        "data/endpoint_overlap.csv",
+        "data/endpoint_disjoint.csv",
+        "data/endpoint_precision.csv"
+      ],
+      "configs": [
+        "configs/transition_endpoint.json"
+      ],
+      "bytes": 37237,
+      "sha256": "36f4eb05de9894a54ee39725e1826d3d67cb32121c581ce72d09526e5fe41ac0"
+    },
+    "data/bounds_counterexample.csv": {
+      "step": "bounds",
+      "command": "python3 scripts/transition_bounds.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_bounds.json"
+      ],
+      "bytes": 972,
+      "sha256": "8274374b2f44ae2a2edb0660e79c4a964859bb4931e9f7c279691003c5a72e16"
+    },
+    "data/bounds_physical.csv": {
+      "step": "bounds",
+      "command": "python3 scripts/transition_bounds.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_bounds.json"
+      ],
+      "bytes": 39284,
+      "sha256": "f8f7834911dfed073435684ba8d0d598d751d1a279babad4793a7a6b567e89b3"
+    },
+    "data/pl_summary.csv": {
+      "step": "pl",
+      "command": "python3 scripts/transition_pl.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 5574724,
+      "sha256": "c1c4bc55daa3837652a1e3e9168b630325a7b88bfb64b14d6603f299f360b3b8"
+    },
+    "data/pl_arrivals.csv": {
+      "step": "pl",
+      "command": "python3 scripts/transition_pl.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 1491910,
+      "sha256": "e6493ca320665875acc2e56a0ee96e34551de18f4c0c737a670369400b2caba2"
+    },
+    "data/pl_curves.npz": {
+      "step": "pl",
+      "command": "python3 scripts/transition_pl.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 14081270,
+      "sha256": "a55ed668517e9b46495ec610320e35f9f15d72620a3ce888ed92430f0cb4c72a"
+    },
+    "data/pl_spectra.npz": {
+      "step": "pl",
+      "command": "python3 scripts/transition_pl.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 7063048,
+      "sha256": "4108e583566e031726c233972630e39d356a82a9f30b42f005dbc384786e894b"
+    },
+    "data/pl_size_extension.csv": {
+      "step": "pl_sizes",
+      "command": "python3 scripts/transition_pl_sizes.py",
+      "inputs": [],
+      "configs": [
+        "configs/transition_pl_sizes.json"
+      ],
+      "bytes": 33370,
+      "sha256": "ee928270480431f112eedd210c08da156132d644df0402e5fd59c4f0a6f74de5"
+    },
+    "data/pl_spatial_fits.csv": {
+      "step": "pl_fits",
+      "command": "python3 scripts/transition_pl_fits.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_size_extension.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json",
+        "configs/transition_pl_sizes.json"
+      ],
+      "bytes": 52949,
+      "sha256": "af82a2735cf24cab8ca3b1287a0177230975b1c5aa55e5feed3faa67d11ad480"
+    },
+    "data/pl_prediction_errors.csv": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 34864,
+      "sha256": "22e9537e6df031db2c012b19cb02766f1ebed24f0b28f7a80e63f36ae8a47897"
+    },
+    "figures/pl_geometry.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 263044,
+      "sha256": "86d902803399a1d36f51ad264268290540a88bc43825e5b0abca45307e6f4694"
+    },
+    "figures/pl_geometry.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 32042,
+      "sha256": "a03f69a873ccf905cdba5ec712b6417730b94a7f045d75c3639be820e005fc8c"
+    },
+    "figures/pl_clock.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "results/data/static_crossings.csv"
+      ],
+      "configs": [
+        "configs/static.json",
+        "configs/transition_pl.json"
+      ],
+      "bytes": 237563,
+      "sha256": "379e1cf79a887e9d342e80d6b6419611ef36e155e0d8e07f3df2262e6e4da5f0"
+    },
+    "figures/pl_clock.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "results/data/static_crossings.csv"
+      ],
+      "configs": [
+        "configs/static.json",
+        "configs/transition_pl.json"
+      ],
+      "bytes": 32653,
+      "sha256": "5da0f46675e1da34215bdc3fc8cda07a36f514221de36e63bf44c21889750fb2"
+    },
+    "figures/pl_fixed.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 246239,
+      "sha256": "ae8add7e7727afcdbb968592b6aa2c76a39aaec40a5605ffc682a0154d4ee735"
+    },
+    "figures/pl_fixed.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 27992,
+      "sha256": "7a151a1a0938be59c231c8e7a0a5afcef789eea57a7b46e13e3842b69133ad0d"
+    },
+    "figures/pl_sizes.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_size_extension.csv"
+      ],
+      "configs": [
+        "configs/transition_pl.json",
+        "configs/transition_pl_sizes.json"
+      ],
+      "bytes": 174574,
+      "sha256": "f568edd5b4551ab423829e08c814f28f3363b6d37fe07a4ad26a54dabb75d3f7"
+    },
+    "figures/pl_sizes.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_size_extension.csv"
+      ],
+      "configs": [
+        "configs/transition_pl.json",
+        "configs/transition_pl_sizes.json"
+      ],
+      "bytes": 27107,
+      "sha256": "50aff732c6a65eb0e16d232c3ff3b8756edd99e16e17ce4bb701de6efe1c5d81"
+    },
+    "figures/pl_spectra.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz",
+        "data/pl_spectra.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 157112,
+      "sha256": "cb5c20745690e2f8ecef799043ac71d68cc8e051b4d555e899b0e7879c7a2a8b"
+    },
+    "figures/pl_spectra.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_curves.npz",
+        "data/pl_spectra.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 26952,
+      "sha256": "1e7db393e08d9c6cc84a46f14333f8db55589185b42c24e55694c9d8ccdea646"
+    },
+    "figures/pl_thresholds.png": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_arrivals.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 146992,
+      "sha256": "002d4b12cfd914a94b8bb1b40053da9ad7e91bc4efcb7f6251935aeffa254462"
+    },
+    "figures/pl_thresholds.pdf": {
+      "step": "pl_plot",
+      "command": "python3 scripts/transition_pl_plot.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_arrivals.csv",
+        "data/pl_curves.npz"
+      ],
+      "configs": [
+        "configs/transition_pl.json"
+      ],
+      "bytes": 21662,
+      "sha256": "0a365da6c994da42febfbc55492e90297b837d1cf6881fbc389297027d5b5f93"
+    },
+    "data/pl_spectrum_index.csv": {
+      "step": "pl_spectrum_index",
+      "command": "python3 scripts/transition_spectra.py",
+      "inputs": [
+        "data/pl_summary.csv",
+        "data/pl_spectra.npz",
+        "data/pl_size_extension.csv"
+      ],
+      "configs": [
+        "configs/transition_pl.json",
+        "configs/transition_pl_sizes.json"
+      ],
+      "bytes": 588204,
+      "sha256": "2b7264a78fe45daa1e16097f2db71762a131521f36671208cbe7fabf49c560dc"
+    }
+  },
+  "dependency_sha256": {
+    "configs/static.json": "74e9e9a2431b041a2b1450701f7c986faaac05b87ea5d6171e4def2c157b91eb",
+    "configs/transition_bounds.json": "d79c50345640ba541e36c63023f552cf8b46a89e7f379497ad3b9483e4384e04",
+    "configs/transition_comparison.json": "b7ca284d483646fa42f272593088334a177132b5ebdd87ee6d9fa62fd6705461",
+    "configs/transition_endpoint.json": "7ec6488c5acdcb38ad183df133533063f2f551cfa52d6797a6b4f70860aba36b",
+    "configs/transition_nn.json": "35b6cd23ebd628998a4339dcc150e939f98af8bb361ad034f20c88431156bb1d",
+    "configs/transition_pl.json": "450ac3a66e532c7e64db70a84e9aa0c75d344fc480823d420b74b544e1da277c",
+    "configs/transition_pl_sizes.json": "8ca8a84528a879c274cb15ad70e3b5ab6436becdb7d3f9e1487019a650f47aea",
+    "configs/transition_static.json": "3bc4cb8b290f6609c1ba6d4cea3fafc906c5a8ad581f8d83f0fc196930e47649",
+    "requirements.txt": "cd438fa2178aea15bb13f6ee41fed7bd535bd131e84863e52e5da7c633d5e02b",
+    "results/data/static_crossings.csv": "a8e1a3c6a0d147e5c535586f0b2476c45d507beb6f6013c1df1273fc40f66f9d",
+    "scripts/transition_bounds.py": "4df024162a85dde28242cb666c0741ba11c18b1a3ad9efeb4fd7995c302e0454",
+    "scripts/transition_comparison.py": "f16445cadf75d5a69787ca2bd875f3573a9cf44b7d52622875dc70c4a314fece",
+    "scripts/transition_endpoint.py": "96e5b1e051aeadfbcd482a7f58096da5169c0c2c1d83eebf1eda5306176c0687",
+    "scripts/transition_nn.py": "b2c9f38f3fd53fbde22d5233864125c97dd90e2ad6ec11f4e49ce8c4d4b48cbd",
+    "scripts/transition_pl.py": "659662bbab533625a1b28eee44b3954322bc17c726fe2cd1e7b41b4a11bd4ee4",
+    "scripts/transition_pl_fits.py": "ae5fd13223b678ae7712792bd1374232ff9206ef702162c1ffa0cfd04ac6cb37",
+    "scripts/transition_pl_plot.py": "aec9b3fa7e8b2e22f2997762c37bc56c77d3299d3dcf722f09a662cf6164ea46",
+    "scripts/transition_pl_sizes.py": "8202dba6889d64cc3297a666aea84ae1f86f346ea39ba82ec13ed6c97483c21b",
+    "scripts/transition_spectra.py": "a5a808e3a05020b3a59b5b1fb5c27a49621958aa8fc75042bbebed18f790eedf",
+    "scripts/transition_static.py": "b3a17423e3f3bb0e3969f3ca9a478ace3b024d7928f6f85b68a7b657e7094aa7",
+    "scripts/transition_static_plot.py": "737b36477e0c541f55d5f1e4b2fef396f1674a0b3220698e607ecf781fc4b530",
+    "src/modular_otoc/bulk.py": "967b98ff2f8ff075c8c945960770c7ab1ffc9d4935f2a498fd8a155689ce3338",
+    "src/modular_otoc/dynamics.py": "9451af441b1cc6a4cdbb8858fb9f0d6b987bd460c52c9990df4c6d5d54112ff9",
+    "src/modular_otoc/nn_strings.py": "55216e6407fadb9e2e3f76cf71e8f3030a6f96cf75cd729795171682e8b2d8f0",
+    "src/modular_otoc/probabilities.py": "38c1fb00f2635690648ff8c08ed824d0aeb77d92567c558ae3c07745848c94a4",
+    "src/modular_otoc/statics.py": "f5dc8251f770ef42bd6510ede7a092129c6d08cc4d6cbfad697b1eebb13a1e66",
+    "src/modular_otoc/string_endpoint.py": "56bfac08b84b842b4b5edb71221d2011cd9e09fa6f5d19324b518a46c2a7d587",
+    "src/modular_otoc/string_probes.py": "ff0f07c2bbdb171b6894dc6099bd56e22d9ad274902cd85874c1866e6b6e6ae5",
+    "src/modular_otoc/transition_information.py": "cd32c0cbae49621a52b708a9226875f6af1bf4ee716661e681868f2ed534f86a"
+  }
+}

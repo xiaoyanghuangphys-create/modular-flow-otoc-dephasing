@@ -88,9 +88,9 @@ def compare_file(actual, expected):
 
 def compare_output(out, reference):
     checks = {}
-    for folder in ("data", "figures"):
-        expected = {f.name for f in (reference / folder).iterdir() if f.is_file()}
-        actual = {f.name for f in (out / folder).iterdir() if f.is_file()}
+    for folder, suffixes in (("data", {".csv", ".npz"}), ("figures", {".pdf", ".png"})):
+        expected = {f.name for f in (reference / folder).iterdir() if f.is_file() and f.suffix in suffixes}
+        actual = {f.name for f in (out / folder).iterdir() if f.is_file() and f.suffix in suffixes}
         if actual != expected:
             raise ValueError(f"{folder}: missing {sorted(expected-actual)}, unexpected {sorted(actual-expected)}")
         for name in sorted(expected):
@@ -116,19 +116,24 @@ def reproduce(out, check_reference=False):
     env.setdefault("MPLCONFIGDIR", str(out / ".mplconfig"))
     audit = dict(python=platform.python_version(), platform=platform.system()+" "+platform.machine(),
                  stochastic_seed=None, steps=[])
-    for script in STEPS:
-        print(f"Running {script}", flush=True)
-        start = time.perf_counter()
-        subprocess.run([sys.executable, str(ROOT / "scripts" / (script + ".py")), "--out", str(out)],
-                       cwd=ROOT, env=env, check=True)
-        audit["steps"].append(dict(script=script, seconds=time.perf_counter()-start))
-    if check_reference:
-        checks = compare_output(out, REFERENCE)
-        audit["comparisons"] = checks
-        exact = sum(s=="byte-identical" for s in checks.values())
-        print(f"Compared {len(checks)} data and figure files: {exact} byte-identical, "
-              f"{len(checks)-exact} with equivalent contents.")
-    (out / "logs/reproduction_report.json").write_text(json.dumps(audit, indent=2)+"\n")
+    try:
+        for script in STEPS:
+            print(f"Running {script}", flush=True)
+            start = time.perf_counter()
+            subprocess.run([sys.executable, str(ROOT / "scripts" / (script + ".py")), "--out", str(out)],
+                           cwd=ROOT, env=env, check=True)
+            audit["steps"].append(dict(script=script, seconds=time.perf_counter()-start))
+        if check_reference:
+            checks = compare_output(out, REFERENCE)
+            audit["comparisons"] = checks
+            exact = sum(s=="byte-identical" for s in checks.values())
+            print(f"Compared {len(checks)} data and figure files: {exact} byte-identical, "
+                  f"{len(checks)-exact} with equivalent contents.")
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        audit["error"] = str(exc)
+        raise
+    finally:
+        (out / "logs/reproduction_report.json").write_text(json.dumps(audit, indent=2)+"\n")
 
 
 if __name__ == "__main__":

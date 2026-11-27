@@ -92,5 +92,10 @@ manifest = dict(format_version=1, precision="float64 except explicit decimal tes
                 figures=plot_map, report_tables=tables,
                 validation={"command":"python -m pytest -q", "matrix_and_endpoint_log":"results/logs/backend_validation.txt",
                             "front_precision":"results/logs/dyn_precision.json", "clean_reproduction":"results/logs/reproduction.txt"})
+manifest["follow_up"] = {
+    "report": "report/modular_otoc_phase_transitions.md",
+    "manifest": "results/transition/manifest.json",
+    "verify": "python3 scripts/transition_manifest.py --check",
+}
 (root/"results/manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
 print(f"{len(datasets)} datasets, {len(plot_map)} figure families")

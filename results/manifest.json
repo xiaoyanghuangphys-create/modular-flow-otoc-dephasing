@@ -434,5 +434,10 @@
     "matrix_and_endpoint_log": "results/logs/backend_validation.txt",
     "front_precision": "results/logs/dyn_precision.json",
     "clean_reproduction": "results/logs/reproduction.txt"
+  },
+  "follow_up": {
+    "report": "report/modular_otoc_phase_transitions.md",
+    "manifest": "results/transition/manifest.json",
+    "verify": "python3 scripts/transition_manifest.py --check"
   }
 }
