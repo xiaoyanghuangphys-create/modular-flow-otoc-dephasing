@@ -1,0 +1,37 @@
+{
+  "model": "open tilted Ising, Jzz=1, gx=1.05, gz=0.5",
+  "temperature_source": "configs/markov_ratio.json",
+  "physical_grids": {
+    "dense": [[0,2,0.025],[2,6,0.05]],
+    "medium": [[0,2,0.05],[2,6,0.1]],
+    "coarse": [[0,6,0.125]],
+    "large": [[0,6,0.25]],
+    "extra": [[0,2,0.1],[2,6,0.2]],
+    "refine": [[0.2375,1.9875,0.025]],
+    "tiny": [[0,2,0.125],[2,4,0.25]]
+  },
+  "modular_grids": {"normal":[[0,2,0.125],[2,6,0.25],[6,12,0.5]],"sparse":[[0,2,0.25],[2,6,0.5],[6,12,1]],"none":[]},
+  "finite": [
+    {"L":8,"probe":["XX","ZZ"],"x":[1,2,3,4,5],"betas":"all","physical":"dense","modular":"normal"},
+    {"L":8,"probe":["YY","ZX","XZ"],"x":[1,2,3,4,5],"betas":[0.000001,0.2,0.7,2],"physical":"medium","modular":"sparse"},
+    {"L":8,"probe":["XX","ZZ"],"placement":"pinned","x":[1,2,3,4,5],"betas":[0.000001,0.2,0.7,2],"physical":"medium","modular":"sparse"},
+    {"L":8,"probe":["XX","ZZ"],"x":[2,3,4,5],"betas":[0.000001,0.2,0.7,2],"physical":"refine","modular":"none","grid":"refinement"},
+    {"L":10,"probe":["XX","ZZ"],"x":[2,3,4,5,6,7],"betas":"all","physical":"medium","modular":"sparse"},
+    {"L":12,"probe":["XX","ZZ"],"x":[4,5,6,7,8,9],"betas":[0.000001,0.2,0.7,2],"physical":"large","modular":"none"}
+  ],
+  "infinity":[
+    {"L":8,"probe":["XX","ZZ"],"x":[1,2,3,4,5],"physical":"dense"},
+    {"L":8,"probe":["YY","ZX","XZ"],"x":[1,2,3,4,5],"physical":"medium"},
+    {"L":8,"probe":["XX","ZZ"],"placement":"pinned","x":[1,2,3,4,5],"physical":"medium"},
+    {"L":10,"probe":["XX","ZZ"],"x":[2,3,4,5,6,7],"physical":"medium"},
+    {"L":12,"probe":["XX","ZZ"],"x":[4,5,6,7,8,9],"physical":"large"}
+  ],
+  "smoke": {
+    "betas":[0.000001,0.001,0.1,0.2,0.7,1,2],
+    "finite":[{"L":6,"probe":["XX","ZZ"],"x":[1,2,3,4],"betas":"all","physical":"tiny","modular":"sparse"}],
+    "infinity":[{"L":6,"probe":["XX","ZZ"],"x":[1,2,3,4],"physical":"tiny"}]
+  },
+  "precision": "Conservative absolute floor 64 epsilon Hilbert dimension for signed dense traces. Independent limiting controls compare direct Frobenius commutator to the normalized Pauli four-point trace. At beta=0 physical flow, s is undefined; separate frozen modular rows have t_phys=0.",
+  "restart": "Restart per size/grid/placement/probe/distance in content-hashed cache outside the scientific data directory.",
+  "interpolation": "When using thermal interpolation, interpolate the unnormalized trace times a temperature-independent energy shift and check with a rigorous entire-function Chebyshev coefficient bound, including partition denominator. Keep the absolute certificate below the recorded floor; store interpolation mode."
+}

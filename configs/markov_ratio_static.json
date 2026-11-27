@@ -1,0 +1,18 @@
+{
+  "model": {"gx": 1.05, "gz": 0.5, "J": 1},
+  "betas": [1e-6,1e-5,1e-4,1e-3,0.002,0.005,0.01,0.015,0.02,0.03,0.05,0.075,0.1,0.125,0.15,0.175,0.2,0.25,0.3,0.35,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.25,1.5,1.75,2.0,2.5,3.0],
+  "dense_sizes": [8,10,12],
+  "dense_L12_betas": [0.05,0.1,0.2,0.4,0.7,1,1.5,2,2.5,3],
+  "high_precision_sizes": [8,10],
+  "high_precision_max_beta": 0.1,
+  "high_precision_window_width": 6,
+  "high_precision_L12_betas": [1e-6,0.001],
+  "high_precision_L12_width": 4,
+  "precision_digits_above_cmi": [13,26],
+  "relative_precision_acceptance": 1e-7,
+  "dense_resolution": "Signed four-entropy combination exceeds the prior 128*eps*(1+sum(abs(entropies))) floor",
+  "TFIM": {"L":64,"end_widths":[1,2],"buffers":[1,2,3,4,5,6,7,8,9,10],"quadrature":[48,80],"poles":[8,12]},
+  "fit_windows": [[1,4],[2,5],[3,6],[4,7],[5,8]],
+  "coefficients_max_b": 15,
+  "smoke": {"betas":[0.000001,0.05,0.7],"dense_sizes":[6],"precision_sizes":[6],"window_width":4,"ff_L":12,"ff_max_b":4}
+}
