@@ -1,0 +1,14 @@
+{
+  "config": "static.json",
+  "config_hash": "74e9e9a2431b",
+  "source_hash": "d30f86dec034",
+  "cases": 441,
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "python": "3.9.6",
+  "platform": "Darwin arm64",
+  "precision": "float64",
+  "algorithm": "deterministic enumeration",
+  "wall_seconds": 31.159246416,
+  "peak_RSS_MiB": 214.203125
+}

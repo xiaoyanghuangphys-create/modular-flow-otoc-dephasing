@@ -1,0 +1,18 @@
+{
+  "sizes": [8,10,12,14,16],
+  "models": ["NN",1.25,1.75,2.5],
+  "p": [0.02,0.1,0.2,0.3,0.4,0.48,0.5],
+  "selected_sizes": [18,20],
+  "selected_p": [0.2],
+  "subsystem_sizes": [8,12,16,18],
+  "subsystem_widths": [4,6,8,10,12],
+  "subsystem_p": [0.1,0.2,0.4,0.5],
+  "edge_controls_p": [0.1,0.2,0.4],
+  "thresholds": [0.01,0.1,0.3],
+  "max_time": 1024.0,
+  "time_log_points": 112,
+  "detail_L": 16,
+  "detail_p": [0.02,0.2,0.4],
+  "detail_r": [2,6,10],
+  "threshold_rtol": 2e-6
+}

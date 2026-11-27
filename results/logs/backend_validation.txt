@@ -1,0 +1,20 @@
+.....................................................................precision L=8 p=0.0001 alpha=None min_P=1e-28 positive_max_rel=4.44e-16 Walsh_max_abs=1.11e-16 Walsh_min=-2.43e-17
+precision L=8 p=0.0001 alpha=2.0 min_P=1.81e-16 positive_max_rel=1.11e-15 Walsh_max_abs=1.11e-16 Walsh_min=1.78e-16
+precision L=8 p=0.499999 alpha=None min_P=0.00781 positive_max_rel=1.33e-15 Walsh_max_abs=5.20e-18 Walsh_min=7.81e-03
+precision L=8 p=0.499999 alpha=2.0 min_P=0.00781 positive_max_rel=1.55e-15 Walsh_max_abs=3.47e-18 Walsh_min=7.81e-03
+.phase L=8 p=0.0001 alpha=2 r=3 chi70=7.73997e-04 chi_rel_err=1.65e-13 max_phase_abs_err=4.68e-15
+phase L=8 p=0.499999 alpha=2 r=3 chi70=6.40004e-25 chi_rel_err=1.76e-04 max_phase_abs_err=1.20e-15
+.endpoint L=8 alpha=2 cuts=(2,5) p=0.49 J=0.05 chi/t^4=0.042205718 leading=0.04 chi_rel_diff=5.51e-02 clock_rel_diff=3.00e-02
+endpoint L=8 alpha=2 cuts=(2,5) p=0.499 J=0.05 chi/t^4=0.040222173 leading=0.04 chi_rel_diff=5.55e-03 clock_rel_diff=2.90e-03
+endpoint L=8 alpha=2 cuts=(2,5) p=0.4999 J=0.05 chi/t^4=0.040022229 leading=0.04 chi_rel_diff=5.56e-04 clock_rel_diff=2.89e-04
+endpoint L=8 alpha=2 cuts=(2,5) p=0.499999 J=0.05 chi/t^4=0.040000222 leading=0.04 chi_rel_diff=5.56e-06 clock_rel_diff=2.89e-06
+.......dense-observables L=4 p=0.23 alpha=None max_abs_error=1.688e-14
+.dense-observables L=5 p=0.23 alpha=None max_abs_error=1.510e-14
+.dense-observables L=6 p=0.23 alpha=None max_abs_error=1.066e-14
+.dense-observables L=7 p=0.23 alpha=None max_abs_error=4.974e-14
+.dense-observables L=4 p=0.23 alpha=1.75 max_abs_error=3.109e-15
+.dense-observables L=5 p=0.23 alpha=1.75 max_abs_error=4.441e-15
+.dense-observables L=6 p=0.23 alpha=1.75 max_abs_error=7.327e-15
+.dense-observables L=7 p=0.23 alpha=1.75 max_abs_error=4.441e-15
+....
+89 passed in 0.24s

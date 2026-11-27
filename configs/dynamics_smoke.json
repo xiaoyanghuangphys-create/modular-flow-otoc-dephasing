@@ -1,0 +1,6 @@
+{
+  "sizes":[6],"models":["NN",1.75],"p":[0.2,0.5],"selected_sizes":[],"selected_p":[],
+  "subsystem_sizes":[6],"subsystem_widths":[4],"subsystem_p":[0.2,0.5],
+  "edge_controls_p":[0.2],"thresholds":[0.01,0.1,0.3],"max_time":16,"time_log_points":24,
+  "detail_L":6,"detail_p":[0.2],"detail_r":[2],"threshold_rtol":2e-6
+}

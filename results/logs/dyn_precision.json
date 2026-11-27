@@ -1,0 +1,43 @@
+{
+  "spectra": 27,
+  "threshold_comparisons": 162,
+  "finite_brackets": 115,
+  "max_abs_refinement_change": 0.00041293124496633027,
+  "max_relative_chi_disagreement": 1.579498874597941e-12,
+  "max_relative_quadratic_error_at_1e_4": 2.658439024472159e-10,
+  "extended_mantissa_bits": 52,
+  "decimal55_full_channel_checks": [
+    {
+      "L": 8,
+      "p": "0.02",
+      "alpha": 1.75,
+      "r": 4,
+      "reference_chi": 0.0009127696872374426,
+      "relative_error": 1.1435297153639112e-14
+    },
+    {
+      "L": 8,
+      "p": "0.48",
+      "alpha": 1.75,
+      "r": 4,
+      "reference_chi": 2.849751682434771e-08,
+      "relative_error": 1.7763568394002505e-14
+    },
+    {
+      "L": 8,
+      "p": "0.4999",
+      "alpha": 1.75,
+      "r": 4,
+      "reference_chi": 1.523604994119579e-17,
+      "relative_error": 1.0445262432767777e-08
+    },
+    {
+      "L": 8,
+      "p": "0.499999",
+      "alpha": 1.75,
+      "r": 4,
+      "reference_chi": 1.522371721037184e-25,
+      "relative_error": 0.0005426275665064706
+    }
+  ]
+}

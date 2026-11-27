@@ -9,3 +9,4 @@ build/
 dist/
 results/.static-cache/
 results/.dyn-checkpoints/
+results/.crossover-cache/
