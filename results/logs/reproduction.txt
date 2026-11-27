@@ -1,0 +1,71 @@
+Clean local clone of scientific code and data 919c6b058ba1f4441e5d78ebc13a54a23a6619a2
+Cache directories absent on entry; deterministic CPU calculations.
+$ python -m pytest -q
+........................................................................ [ 55%]
+..........................................................               [100%]
+130 passed in 0.43s
+$ python scripts/run_static.py --config configs/static_smoke.json --output $AUDIT/smoke
+{
+  "config": "static_smoke.json",
+  "config_hash": "1861057b3818",
+  "source_hash": "d30f86dec034",
+  "cases": 12,
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "python": "3.9.6",
+  "platform": "Darwin arm64",
+  "precision": "float64",
+  "algorithm": "deterministic enumeration",
+  "wall_seconds": 0.02189475000000002,
+  "peak_RSS_MiB": 45.484375
+}
+$ python scripts/run_dynamics.py --config configs/dynamics_smoke.json --out $AUDIT/smoke
+L=6 complete, 42 pairs
+$ python scripts/verify.py --results $AUDIT/smoke --data-only
+42 curve rows verified against baselines, subtractions, and proven zeros
+126 matched information rows verified
+$ python scripts/run_static.py --output $AUDIT/fresh
+{
+  "config": "static.json",
+  "config_hash": "74e9e9a2431b",
+  "source_hash": "d30f86dec034",
+  "cases": 441,
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "python": "3.9.6",
+  "platform": "Darwin arm64",
+  "precision": "float64",
+  "algorithm": "deterministic enumeration",
+  "wall_seconds": 32.572540458,
+  "peak_RSS_MiB": 203.1875
+}
+$ python scripts/run_dynamics.py --out $AUDIT/fresh
+L=8 complete, 448 pairs
+L=10 complete, 260 pairs
+L=12 complete, 1032 pairs
+L=14 complete, 384 pairs
+L=16 complete, 1416 pairs
+L=18 complete, 324 pairs
+L=20 complete, 88 pairs
+$ python scripts/analyze_dynamics.py --out $AUDIT/fresh
+
+Completed initial production and analysis
+Elapsed seconds 65.099
+$ python scripts/plot_static.py --root $AUDIT/fresh
+
+$ python scripts/plot_dynamics.py --out $AUDIT/fresh
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+$ python scripts/crossover.py --out $AUDIT/fresh
+{'cases': 78, 'rows': 156, 'elapsed_s': 4.947860708, 'peak_rss_mib': 199.140625}
+$ python scripts/window_scaling.py --out $AUDIT/fresh
+{'rows': 168, 'seconds': 0.158289791, 'peak_rss_mib': 69.984375, 'max_mass_error': np.float64(4.973799150320701e-13)}
+$ python scripts/verify.py --data-only --results $AUDIT/fresh
+3952 curve rows verified against baselines, subtractions, and proven zeros
+15230 matched information rows verified
+19 numeric datasets reproduced: CSV byte equality, NPZ per-array equality.
+16 PNG figures reproduced with identical decoded pixels.
