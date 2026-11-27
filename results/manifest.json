@@ -1,0 +1,438 @@
+{
+  "format_version": 1,
+  "precision": "float64 except explicit decimal tests",
+  "stochastic_seeds": [],
+  "data_root": "results/data",
+  "figure_root": "results/figures",
+  "datasets": {
+    "bulk_windows.csv": {
+      "config": [
+        "configs/bulk.json"
+      ],
+      "command": "python scripts/bulk.py data",
+      "sha256": "77f9dfb8d9cad3973d874447200f1a1e1538be30709d9f1232dca056fc73e8ab"
+    },
+    "crossover.csv": {
+      "config": [
+        "configs/crossover.json"
+      ],
+      "command": "python scripts/crossover.py data",
+      "sha256": "2b719373b6a9782efc21616d13e1c1e6421c681c8cd659a54fa9bbcd8bec9fe7"
+    },
+    "dyn_curves_L10.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "b03b7551e247e125ceb8307b9c943f3af4494b74ce09fb610c254f52a0afd036"
+    },
+    "dyn_curves_L12.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "52ec9b58170c8031ebf6b01416c8a8cc49bffc489588c19044db7d5cf22aff8a"
+    },
+    "dyn_curves_L14.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "536129bab58484f54d95a69c54afd0794f8fe588c1675a4a6b2cd1e7926e64a8"
+    },
+    "dyn_curves_L16.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "5cdd24d68383f7cae6126880770256df6752c05324a2709cf64471a52610c403"
+    },
+    "dyn_curves_L18.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "744872077be30a80e0e466b83d649071105d6296af55f7f226694af505fc6864"
+    },
+    "dyn_curves_L20.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "b0a4b8a8732244b02af56987659ac7e296f1e108fce8d8ab3600928eefcd4510"
+    },
+    "dyn_curves_L8.npz": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "fb655bdfa47ab720665214952f4dfabf91a972b8c3a8df4b0346694a1f9e5cb0"
+    },
+    "dyn_fits.csv": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/analyze_dynamics.py",
+      "sha256": "ab78dde6cffc887d6c842666d9cbd4535bf5c93538fa9be3179a58848aa4208f",
+      "input_datasets": [
+        "dyn_summary.csv",
+        "dyn_thresholds.csv"
+      ]
+    },
+    "dyn_histograms.csv": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "549815159b30d3d0bdb55b68660f4108efb88a979c9be8ac1eed80c8b035bbdc"
+    },
+    "dyn_summary.csv": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "10085eb6c75efc1d1ae1e7c1a3180e4f6b8808a9bc13d2ecfa82ad57e2fc50f0"
+    },
+    "dyn_thresholds.csv": {
+      "config": [
+        "configs/dynamics.json"
+      ],
+      "command": "PYTHONPATH=src python scripts/run_dynamics.py",
+      "sha256": "2c3fb654d13548fbc293477d7e757a971e11a5fa28691a561b6f6c2e2d393965"
+    },
+    "static_benchmark.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/run_static.py",
+      "sha256": "0bd6b8d9c539dc94dc6bd953339eb6b88ae193b70d2c69700cb92d18858d45c1"
+    },
+    "static_bulk.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/run_static.py",
+      "sha256": "dcea2d2bf17b41d10359200d9253a37e1a5b460a6c4c1b5d362db174de1beee4"
+    },
+    "static_bulk_fits.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/plot_static.py",
+      "sha256": "ec96c914dce0d9bcc329908dcbd7812487e73be6164376f7dad2ba6b5d0900d7",
+      "input_datasets": [
+        "static_bulk.csv"
+      ]
+    },
+    "static_crossings.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/plot_static.py",
+      "sha256": "a8e1a3c6a0d147e5c535586f0b2476c45d507beb6f6013c1df1273fc40f66f9d",
+      "input_datasets": [
+        "static_spin.csv"
+      ]
+    },
+    "static_information.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/run_static.py",
+      "sha256": "6fc62e5b67140b25fb4e9ec7f3496d9ba566abb8b2d77adb21f1c1add9b6e0d3"
+    },
+    "static_spin.csv": {
+      "config": [
+        "configs/static.json"
+      ],
+      "command": "python scripts/run_static.py",
+      "sha256": "b9d2631d4f82b0375241ab27434bb36215ccab71b791351a97337062856c4576"
+    },
+    "window_scaling.csv": {
+      "config": [
+        "configs/windows.json"
+      ],
+      "command": "python scripts/window_scaling.py data",
+      "sha256": "b0c2473df1f23efbeb0dcf1c06c7d3bfb4af791f2b3cdb760a9d7002e6216a2b"
+    }
+  },
+  "figures": {
+    "static_asymptotics": {
+      "datasets": [
+        "static_benchmark.csv",
+        "static_bulk.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_asymptotics.png": "ce759950c36505612c69ad14072a45d3b9879d4773a84bdadab34cc3d6732537",
+        "static_asymptotics.svg": "f5772e41c05b8b7564340618209547c5372a88051d549993c7ca5c0c0e2b8e64"
+      }
+    },
+    "static_order": {
+      "datasets": [
+        "static_spin.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_order.png": "a1f87484c0c3d62ef4ac0d2e0a2b003260ea535a3e6cfabf814cba76bdb18489",
+        "static_order.svg": "e24377d3953a9d63ff626653ff23abd6f8bfd176e70ec299db51498548b2c103"
+      }
+    },
+    "static_crossings": {
+      "datasets": [
+        "static_spin.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_crossings.png": "0b622af6b73bd12c748fcba655b908413f447f2900e85129b56a3f07e9574272",
+        "static_crossings.svg": "a5f1b1879354aa6e7314c1b9bc914eae907d93cf893d64518e7af2161efe9dbb"
+      }
+    },
+    "static_information_nn": {
+      "datasets": [
+        "static_information.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_information_nn.png": "ba60dd570674ee86636844bc456cac297f8b7fc339fa6c49f081c21636bb31f5",
+        "static_information_nn.svg": "cece241bfa5996ef1bd13b8a0fbe0efa2a7a35db2de6459a65d84ee5e6de36be"
+      }
+    },
+    "static_information_power": {
+      "datasets": [
+        "static_information.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_information_power.png": "e442b2ecba10b9b010d061e3a77d7466847a4f42826898bea319e30a64c72fb2",
+        "static_information_power.svg": "aacaa0919a372aeb7d71bbd9352a6f5153139da9d012a31a8f946e4f9840208a"
+      }
+    },
+    "static_padding": {
+      "datasets": [
+        "static_information.csv"
+      ],
+      "configs": [
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/plot_static.py",
+      "files": {
+        "static_padding.png": "8fb045ce42b4587d62dbe8c04459e382d068d85a922875920d3eb34fbc047e15",
+        "static_padding.svg": "d21cee826a21e3ffd602070e5a2a7368e69ef0f8d031d8dedaa88bb6f7016db0"
+      }
+    },
+    "dyn_curvature": {
+      "datasets": [
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_curvature.pdf": "7e02cb47a24636fa86d576a92826bb275cb47cc6d3b280be18606aa9c937eb3c",
+        "dyn_curvature.png": "389b801865780c27fee6e74d3f3dd8620d7eab7d1a53f56d53fc5d2b0746965f"
+      }
+    },
+    "dyn_phases": {
+      "datasets": [
+        "dyn_histograms.csv",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_phases.pdf": "3a8e79dc48e94318fe00bb4cb958075e68b353b369f9948f8bab6c45fc6b1d97",
+        "dyn_phases.png": "42c57b1fa1da0723abe31feae4603632a7088bb253b121664763457bd6f9dba4"
+      }
+    },
+    "dyn_maps": {
+      "datasets": [
+        "dyn_curves_L16.npz",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_maps.pdf": "af819e311fd9b0f739e97ef0b0c9ea6a772cc4d84e6bd7e21439a128fbd89803",
+        "dyn_maps.png": "ec2b9c41eb540d9243cb20db19729b11fae80228b91d4720875a753a2d4e8d2a"
+      }
+    },
+    "dyn_profiles": {
+      "datasets": [
+        "dyn_curves_L16.npz",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_profiles.pdf": "f6f343750dd027b74616795d808fde8f52fbd59403edf086936a8ba068bf9043",
+        "dyn_profiles.png": "0f4c5897edefdf95d4be9ffa1e5498b8c25c9290e5fcf3b7260c64771cff27e6"
+      }
+    },
+    "dyn_clocks": {
+      "datasets": [
+        "dyn_curves_L16.npz",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_clocks.pdf": "5bf3b42da4ad21496e15c576c3131a25827ccb76fda1b4746fb89c084c01f8d4",
+        "dyn_clocks.png": "b9d509c7b062ba66833f7bd58e6c20dc656eba3c8bb3498c37313fb0aa694910"
+      }
+    },
+    "dyn_fronts": {
+      "datasets": [
+        "dyn_curves_L16.npz",
+        "dyn_thresholds.csv",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_fronts.pdf": "018ef3d7fc34aae688cd53e8e4a47a3e5c857b7bd86853120dc78a03225d99d7",
+        "dyn_fronts.png": "31cdd6f94fd35b1e2a7c0b97dac7052070a24cb19a7c182947c1f7102ed7c80f"
+      }
+    },
+    "dyn_subsystem": {
+      "datasets": [
+        "dyn_curves_L16.npz",
+        "dyn_summary.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_subsystem.pdf": "42b5ba2df6bf753f2d2ebad0e0fcd2dbc11519b943caa6b9785ac54f309dd63b",
+        "dyn_subsystem.png": "e9ec26776ee8847f935a150841cdd3334ecbc95a6454c764bed9cc3edcbe30c9"
+      }
+    },
+    "dyn_joint": {
+      "datasets": [
+        "dyn_summary.csv",
+        "dyn_thresholds.csv",
+        "static_spin.csv",
+        "static_information.csv"
+      ],
+      "configs": [
+        "configs/dynamics.json",
+        "configs/static.json"
+      ],
+      "plot_command": "PYTHONPATH=src python scripts/plot_dynamics.py",
+      "files": {
+        "dyn_joint.pdf": "8a871bbe3d0609d1af0f9c93d4fed2e2f92e6711125a48b683b9861b04175035",
+        "dyn_joint.png": "03ccfe9221f8aeec5e4f6dd6d5ff02df8b3248d589037480f93c808dad8b148b"
+      }
+    },
+    "crossover": {
+      "datasets": [
+        "crossover.csv",
+        "static_spin.csv",
+        "static_crossings.csv"
+      ],
+      "configs": [
+        "configs/crossover.json",
+        "configs/static.json"
+      ],
+      "plot_command": "python scripts/crossover.py plot",
+      "files": {
+        "crossover.pdf": "833832235edf562e7f0d6403552d8f66fb6f39524477c13a7448e7cdc8934f5c",
+        "crossover.png": "b60ed5942d707e76c8fcf5f24bbd057616ffaa8be444a3eb9048c2c363e3bc46"
+      }
+    },
+    "window_scaling": {
+      "datasets": [
+        "window_scaling.csv"
+      ],
+      "configs": [
+        "configs/windows.json"
+      ],
+      "plot_command": "python scripts/window_scaling.py plot",
+      "files": {
+        "window_scaling.pdf": "9f900570673e6c9a99ad2da08b52bd1b3680b4d6d56be1be228bc0b69dd533d0",
+        "window_scaling.png": "9944a12be558d65c0eb53a1709c90bee39c745b9b026c864790bf0eb1ad0adc8"
+      }
+    },
+    "bulk_windows": {
+      "datasets": [
+        "bulk_windows.csv"
+      ],
+      "configs": [
+        "configs/bulk.json"
+      ],
+      "plot_command": "python scripts/bulk.py plot",
+      "files": {
+        "bulk_windows.pdf": "45f3331bb77d4affa91c4346993a6207470dd1994b9793ad7e219fda6c3d1268",
+        "bulk_windows.png": "ef99fc6808cc69c4e66ca1e5708d3a60b43ae4ae0120902bf1399099e9f4e1ee"
+      }
+    }
+  },
+  "report_tables": {
+    "Unscaled symmetry-probe crossings": [
+      "static_crossings.csv"
+    ],
+    "Crossing brackets, curvature ratios and first arrival": [
+      "static_crossings.csv",
+      "crossover.csv"
+    ],
+    "Finite exterior versus infinite exterior": [
+      "bulk_windows.csv"
+    ],
+    "Charged raw and connected OTOCs at unit time": [
+      "dyn_summary.csv",
+      "dyn_curves_L16.npz"
+    ],
+    "Large-window examples": [
+      "window_scaling.csv"
+    ],
+    "Bulk exponent fits": [
+      "static_bulk_fits.csv"
+    ],
+    "Front and curvature fit-window comparisons": [
+      "dyn_fits.csv",
+      "dyn_thresholds.csv"
+    ],
+    "Exact statements, observations and open limits": [
+      "static_benchmark.csv",
+      "static_spin.csv",
+      "static_information.csv",
+      "dyn_summary.csv",
+      "dyn_thresholds.csv",
+      "crossover.csv",
+      "window_scaling.csv"
+    ]
+  },
+  "validation": {
+    "command": "python -m pytest -q",
+    "matrix_and_endpoint_log": "results/logs/backend_validation.txt",
+    "front_precision": "results/logs/dyn_precision.json",
+    "clean_reproduction": "results/logs/reproduction.txt"
+  }
+}

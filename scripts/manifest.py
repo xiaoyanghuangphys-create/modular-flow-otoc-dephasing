@@ -30,6 +30,7 @@ groups = {
     "dyn_joint": ["dyn_summary.csv", "dyn_thresholds.csv", "static_spin.csv", "static_information.csv"],
     "crossover": ["crossover.csv", "static_spin.csv", "static_crossings.csv"],
     "window_scaling": ["window_scaling.csv"],
+    "bulk_windows": ["bulk_windows.csv"],
 }
 if set(groups) != {f.stem for f in figures.glob("*.png")}:
     raise ValueError("Figure manifest does not match the rendered PNGs.")
@@ -44,6 +45,8 @@ def generated_by(f):
         return ([base_s], static_plot if f.stem in {"static_bulk_fits","static_crossings"} else static)
     if f.name.startswith("dyn_"):
         return ([base_d], dynamic_fit if f.stem == "dyn_fits" else dynamic)
+    if f.stem == "bulk_windows":
+        return (["configs/bulk.json"], "python scripts/bulk.py data")
     if f.stem == "crossover":
         return (["configs/crossover.json"], "python scripts/crossover.py data")
     if f.stem == "window_scaling":
@@ -55,10 +58,18 @@ datasets = {}
 for file in sorted(data.iterdir()):
     cfg, cmd = generated_by(file)
     datasets[file.name] = dict(config=cfg, command=cmd, sha256=sha(file))
+for name, source_names in {
+    "static_crossings.csv": ["static_spin.csv"],
+    "static_bulk_fits.csv": ["static_bulk.csv"],
+    "dyn_fits.csv": ["dyn_summary.csv", "dyn_thresholds.csv"],
+}.items():
+    datasets[name]["input_datasets"] = source_names
 plot_map = {}
 for stem, inputs in groups.items():
     cfg = sorted({conf for f in inputs for conf in datasets[f]["config"]})
-    if stem == "crossover":
+    if stem == "bulk_windows":
+        plot = "python scripts/bulk.py plot"
+    elif stem == "crossover":
         plot = "python scripts/crossover.py plot"
     elif stem == "window_scaling":
         plot = "python scripts/window_scaling.py plot"
@@ -69,6 +80,8 @@ for stem, inputs in groups.items():
 tables = {
     "Unscaled symmetry-probe crossings": ["static_crossings.csv"],
     "Crossing brackets, curvature ratios and first arrival": ["static_crossings.csv","crossover.csv"],
+    "Finite exterior versus infinite exterior": ["bulk_windows.csv"],
+    "Charged raw and connected OTOCs at unit time": ["dyn_summary.csv", "dyn_curves_L16.npz"],
     "Large-window examples": ["window_scaling.csv"],
     "Bulk exponent fits": ["static_bulk_fits.csv"],
     "Front and curvature fit-window comparisons": ["dyn_fits.csv","dyn_thresholds.csv"],

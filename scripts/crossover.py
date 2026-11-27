@@ -114,7 +114,7 @@ def plot(results):
     axes[0,0].legend(fontsize=8)
     (results/"figures").mkdir(exist_ok=True)
     for ext in ["png","pdf"]:
-        fig.savefig(results/"figures"/("crossover."+ext), dpi=180)
+        fig.savefig(results/"figures"/("crossover."+ext), dpi=180, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 

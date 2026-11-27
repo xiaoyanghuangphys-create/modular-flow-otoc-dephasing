@@ -66,7 +66,7 @@ def plot(cfg, outfile, figures):
         panel.grid(alpha=.18)
     figures.mkdir(exist_ok=True, parents=True)
     for ext in ("png","pdf"):
-        fig.savefig(figures / ("window_scaling."+ext), dpi=180)
+        fig.savefig(figures / ("window_scaling."+ext), dpi=180, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 

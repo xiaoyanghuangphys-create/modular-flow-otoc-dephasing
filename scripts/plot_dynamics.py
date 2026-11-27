@@ -39,7 +39,7 @@ class Figures:
 
     def save(self,fig,name):
         fig.savefig(self.out/f"dyn_{name}.png",dpi=165,facecolor="white")
-        fig.savefig(self.out/f"dyn_{name}.pdf",facecolor="white")
+        fig.savefig(self.out/f"dyn_{name}.pdf",facecolor="white",metadata={"CreationDate":None})
         plt.close(fig)
 
     def curvature(self):
