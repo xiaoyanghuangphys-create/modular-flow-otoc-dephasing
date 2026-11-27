@@ -1,5 +1,6 @@
-"""Exact phase spectrum for two independent XOR involutions on a full support."""
+"""Exact phase spectrum for two XOR involutions on a full support."""
 from dataclasses import dataclass
+from operator import index
 import numpy as np
 
 
@@ -28,6 +29,12 @@ def top_curvature_share(magnitude, mass, fraction=0.01):
     return np.sum(selected*d*d)/total if total > 0.0 else np.nan
 
 
+def orbit_representatives(size, mask_w, mask_v):
+    """Smallest index of each orbit, including orbits with repeated corners."""
+    q = np.arange(size)
+    return q[(q <= (q ^ mask_w)) & (q <= (q ^ mask_v)) & (q <= (q ^ mask_w ^ mask_v))]
+
+
 @dataclass
 class PairSpectrum:
     delta: np.ndarray  # oriented value on one representative of each quartet
@@ -47,14 +54,24 @@ class PairSpectrum:
             raise ValueError("expected a power-of-two state vector")
         if not np.all(np.isfinite(p)) or np.any(p <= 0) or abs(sum_float(p)-1) > 2e-11:
             raise ValueError("flow needs normalized positive probabilities on its support")
-        if not (0 < mask_w < len(p) and 0 < mask_v < len(p)) or mask_w == mask_v:
-            raise ValueError("two independent nonzero XOR masks required")
-        q = np.arange(len(p))
-        rep = q[(q < (q ^ mask_w)) & (q < (q ^ mask_v)) & (q < (q ^ mask_w ^ mask_v))]
+        mask_w, mask_v = index(mask_w), index(mask_v)
+        if not (0 <= mask_w < len(p) and 0 <= mask_v < len(p)):
+            raise ValueError("XOR masks must lie inside the state vector")
+        rep = orbit_representatives(len(p), mask_w, mask_v)
+        orbit_size = len(p)//len(rep)
         a,b,c,d = p[rep], p[rep ^ mask_w], p[rep ^ mask_v], p[rep ^ mask_w ^ mask_v]
         delta = _logratio(b,a) + _logratio(c,d)
-        reg = 4*np.exp((np.log(a)+np.log(b)+np.log(c)+np.log(d))*.25)
-        baseline = sum_float(reg)
+        log_reg = (np.log(a)+np.log(b)+np.log(c)+np.log(d))*.25
+        if np.min(log_reg) < -700:
+            # Normalize in the shifted log domain before any exponent can underflow.
+            largest = float(log_reg.max())
+            scaled = np.exp(log_reg-largest)
+            reg_mass = scaled/sum_float(scaled)
+            baseline = np.exp(largest + np.log(orbit_size*sum_float(scaled)))
+        else:
+            reg = orbit_size*np.exp(log_reg)
+            baseline = sum_float(reg)
+            reg_mass = reg/baseline
         if baseline <= 0:
             raise FloatingPointError("regulated baseline underflowed")
         def affinity(u,v):
@@ -63,7 +80,10 @@ class PairSpectrum:
         av = 2*sum_float(affinity(a,c)+affinity(b,d))
         omega_w = np.sqrt(sum_float((a+b)*_logratio(a,b)**2 + (c+d)*_logratio(c,d)**2))
         omega_v = np.sqrt(sum_float((a+c)*_logratio(a,c)**2 + (b+d)*_logratio(b,d)**2))
-        return cls(delta, a+d, b+c, reg/baseline, baseline, aw, av, omega_w, omega_v)
+        # These four-corner sums repeat each physical state 4/orbit_size times.
+        fraction = orbit_size/4
+        return cls(delta, fraction*(a+d), fraction*(b+c), reg_mass, baseline,
+                   fraction*aw, fraction*av, np.sqrt(fraction)*omega_w, np.sqrt(fraction)*omega_v)
 
     @property
     def p_mass(self):

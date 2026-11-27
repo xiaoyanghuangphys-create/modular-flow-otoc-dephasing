@@ -1,0 +1,15 @@
+{
+  "rows": {
+    "overlap": 78,
+    "disjoint": 90,
+    "precision": 45
+  },
+  "elapsed_seconds": 0.7584655410000001,
+  "peak_rss_MiB": 52.296875,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "platform": "Darwin arm64",
+  "seed": null,
+  "precision": "float64 products and 70-digit decimal channel reference"
+}

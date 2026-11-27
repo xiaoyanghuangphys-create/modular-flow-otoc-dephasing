@@ -1,0 +1,11 @@
+{
+  "elapsed_seconds": 16.946094916,
+  "peak_rss_mib": 228.890625,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "arm64",
+  "seeds": [],
+  "info_rows": 960,
+  "order_rows": 675,
+  "flow_rows": 450
+}

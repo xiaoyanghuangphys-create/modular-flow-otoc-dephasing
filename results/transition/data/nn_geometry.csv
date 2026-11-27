@@ -1,0 +1,5 @@
+geometry,W0,W1,V0,V1,union,overlap
+One-overlap,2,3,0,6,6,1
+Interlaced,0,4,2,6,6,2
+Nested,0,6,2,4,6,2
+Disjoint,0,2,4,6,4,0

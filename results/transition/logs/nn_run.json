@@ -1,0 +1,18 @@
+{
+  "mode": "deterministic exact analytic",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "platform": "Darwin arm64",
+  "seed": null,
+  "elapsed_seconds": 0.28110450000000003,
+  "peak_rss_MiB": 57.09375,
+  "rows_by_table": {
+    "nn_time": 1206,
+    "nn_space": 1416,
+    "nn_lengths": 30,
+    "nn_thresholds": 468,
+    "nn_cmi": 352,
+    "nn_geometry": 4
+  }
+}

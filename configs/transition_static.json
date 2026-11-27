@@ -1,0 +1,17 @@
+{
+  "noise_by_alpha": {
+    "1.25": [0.01, 0.015, 0.10, 0.105, 0.20],
+    "1.75": [0.08, 0.085, 0.20, 0.205],
+    "2.0": [0.08, 0.20, 0.30],
+    "2.5": [0.10, 0.20, 0.30]
+  },
+  "sizes": [12, 16, 20],
+  "bulk_buffer_max": 16,
+  "scaled_block_max": 6,
+  "reduced_probe_r": [1, 2, 3, 4],
+  "reduced_probe_padding": [1, 3],
+  "max_reduced_width": 19,
+  "fit_windows": [[3,10], [5,12], [7,14]],
+  "holdout_buffers": 2,
+  "info_comparison_p": 0.20
+}
