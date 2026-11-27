@@ -1,0 +1,19 @@
+{
+  "base": "6507d15b7011740e6d17fefed86f4d80bb409fdb",
+  "model": {"gx": 1.05, "gz": 0.5, "Jzz": 1, "boundary": "open"},
+  "betas": [0.000001,0.00001,0.0001,0.001,0.002,0.005,0.01,0.015,0.02,0.03,0.05,0.075,0.1,0.125,0.15,0.175,0.2,0.25,0.3,0.35,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.25,1.5,1.75,2.0,2.5,3.0],
+  "join": {
+    "primary_static": "G2_1 adjacent b=1:2, matched chain size when resolved",
+    "additional_static": "adjacent G2_1 b=2:3,3:4,4:5,5:6, G2_2 and G1 and G3 available adjacent estimates. Store static choices separately; finite-cluster rates only with explicit source L.",
+    "baseline": "legacy L10 XX/ZZ x=4..7 1<=t<=6, 1e-5..1e-1, L12 G2_1 b=1:2. Reproduce stored train fit and check rounded table.",
+    "primary_windows": "use all locked dynamic windows, centered XX and ZZ for trend and scaling evaluation. Retain every fit decision, including failures.",
+    "temperature_groups": {"intermediate":[0.1,2.0],"hot":[0.000001,0.05]},
+    "heldout": [["top_hot",0.000001,0.001],["mid_cold",0.7,1.1]],
+    "candidate_models": ["a=c*xi","a=c*xi^nu","a=a0+c*xi^nu","a=a0+c*beta","a=a0+c*beta^2"],
+    "model_domain":"Train/test evaluation on matched discrete temperatures of each window, primary static comparator, log length residual, positive predictions. Compare across windows without interpreting their count as independent evidence.",
+    "descriptive_trends": "Require at least four distinct resolved temperatures in the specified range. Count adjacent monotonicity to relative tolerance 0.002, and track unresolved windows. Quantiles summarize observed windows, not sampling confidence.",
+    "envelope":"For resolved G_delta>10 floors or G_delta<-10 floors, separately record maximum log(abs(G_delta))+k_M_eff*x-lambda_t*t on fixed t=0.25..2,0.5..4,1..6 x=2..5,3..6,4..7 with lambda_t=1,2. A finite-domain lower bound on required log C only.",
+    "fixed_s_series":"Exact simultaneous beta coefficients via local Pauli conjugation with rational Hamiltonian at s=0,1/2,1,2. Analyze XX,ZZ and selected mixed probes at successive distances through at least 3, compare leading C term and signed G_delta. Record size/padding and normalization.",
+    "resources":"Reference machine Apple M2, 8 GiB unified memory, CPU BLAS. Prioritize controlled L8/10; thin L12 and larger benchmarks when dense cost limits coverage."
+  }
+}
