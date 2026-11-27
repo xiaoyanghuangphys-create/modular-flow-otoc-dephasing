@@ -1,0 +1,59 @@
+Clean reproduction of the modular OTOC phase-transition study
+
+Full production source: 34a65ef172fe7e54a7493eb3f58e22ba40c82210
+Final scientific manuscript and test revision: bdd1dfb117e8bbc2d851bc522b722eefb7d940a9
+Both were local git clones with a clean index and work tree. All calculations ran on CPU.
+The scripts, src, configs and results trees were identical between these revisions.
+The latter revision adds an analytical refinement and regression coverage.
+
+Independent clean production checkout
+$ PYTHONPATH=src python3 -m pytest -q
+238 passed before the final two regression tests were added.
+$ python3 scripts/transition_pl.py --config configs/transition_pl_smoke.json --out "$AUDIT/smoke"
+2 states, 57 probes, 19 stored spectra and 20 times.
+$ python3 scripts/transition_reproduce.py --out "$AUDIT/fresh" --check-reference
+  transition_nn                  18.44 s
+  transition_endpoint             2.71 s
+  transition_static              17.50 s
+  transition_comparison          18.93 s
+  transition_bounds               1.09 s
+  transition_pl                 233.75 s
+  transition_pl_sizes            29.07 s
+  transition_pl_fits              2.02 s
+  transition_static_plot          3.18 s
+  transition_pl_plot              5.26 s
+  transition_spectra             60.05 s
+  transition_manifest             0.18 s
+26 data files and 30 PNG/PDF files matched the release byte for byte.
+The separately regenerated artifact manifest also matched byte for byte.
+Elapsed production-driver time (sum of stages): 392.18 s.
+Timing logs and transient plotting caches are machine-dependent and omitted from byte comparison.
+
+Clean checkout of the final scientific and test revisions
+$ git rev-parse HEAD
+bdd1dfb117e8bbc2d851bc522b722eefb7d940a9
+$ git status --porcelain
+$ python3 -m pytest -q
+........................................................................ [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+........................                                                 [100%]
+240 passed in 1.68s
+$ python3 scripts/transition_manifest.py --check
+Verified 55 local manuscript links.
+Verified 56 data/figure files and 29 provenance hashes.
+$ python3 scripts/verify.py
+3952 curve rows verified against baselines, subtractions, and proven zeros
+15230 matched information rows verified
+20 dataset hashes, 17 figure families and 55 local document links verified
+$ git diff --exit-code 34a65ef HEAD -- scripts src configs results
+$ git status --porcelain
+
+The legacy verifier confirmed 20 original dataset hashes and 17 original figure families.
+The release-file regression checked the static bounds across 4,556 probes and 63 times.
+The signed-spectrum census regenerated all 4,688 probe choices and checked 500 archived spectra.
+
+Published manuscript rendering
+Retrieved GitHub Contents API rendered HTML for the scientific revision above.
+15 figures, 6 tables, 14 display equations and 657 inline math elements.
+All report images resolved inside the repository. No HTML error-class annotations were returned.

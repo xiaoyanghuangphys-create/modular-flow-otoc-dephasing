@@ -8,13 +8,13 @@ How far can modular flow spread an operator in a mixed state with long condition
 - **Power-law noise.** At $\alpha=1.75$, the $L=16,20$ size trends at $r=L/2$ change sign in $p=0.080$–$0.085$ for root fidelity and $0.200$–$0.205$ for normalized Rényi-2. The measured bond-probe delays come from a calculable distribution of commuting phases. Their evolution across the two static intervals provides no evidence of a unique critical velocity.
 - **Boundary dependence.** Directly tracing the exterior gives infinite-chain results for finite windows. At $p=.20,\alpha=1.75$ the CMI of centered blocks of widths $(2,4,2)$ is $0.001049$ nats on 20 sites and $0.00006764$ nats in the infinite chain.
 
+![Static crossings, relative modular curvature and threshold delay](results/figures/crossover.png)
+
 ### Can bilocal probes detect a phase transition?
 
 Under nearest-neighbor noise, the coherence length of two interlaced pairs diverges with the Markov length at fixed modular time. A single local modular frequency and the number of overlapping cuts predict the entire normalized response. Under power-law noise, changing the pairing of the same four sites reveals modular interactions, even for disjoint strings. Exact calculations through 24 sites show substantial size dependence, leaving the thermodynamic transition unresolved. [Follow-up report](report/modular_otoc_phase_transitions.md) · [Data and figure manifest](results/transition/manifest.json)
 
-To repeat the follow-up with the dependencies below, run `python scripts/transition_reproduce.py --out /tmp/modular-otoc-reproduction --check-reference` from the repository root. The destination must be new or empty.
-
-![Static crossings, relative modular curvature and threshold delay](results/figures/crossover.png)
+To repeat the follow-up with the dependencies below, run `python scripts/transition_reproduce.py --out /tmp/modular-otoc-reproduction --check-reference` from the repository root. Use a new or empty destination. The reference run reproduced every dataset and figure byte for byte. [Clean reproduction log](results/transition/logs/reproduction.txt)
 
 ### Reproduce the calculations
 
