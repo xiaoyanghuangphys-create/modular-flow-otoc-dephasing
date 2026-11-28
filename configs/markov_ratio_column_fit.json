@@ -1,0 +1,12 @@
+{
+  "status": "Supplemental finite-size sensitivity for independent infinite-temperature physical Hamiltonian samples. Specified after inspecting file headers, grids and sampling uncertainties and before fitting their lengths.",
+  "distance_windows": [[2,5],[3,6],[4,7],[5,8],[6,9],[7,10]],
+  "time_windows": [[0.25,2],[0.5,4],[1,6]],
+  "ray_windows": [[1.5,3],[2,4],[3,5]],
+  "bands": [[1e-6,0.01],[1e-5,0.1],[1e-8,0.0001],[1e-7,0.001]],
+  "sampling_sigma_cutoff": 5,
+  "propagation_vector_error_budget": 1e-12,
+  "bootstrap": {"replicates":100,"seed":182411,"unit":"Resample complete basis-column trajectories jointly across x and physical times. Recompute standard errors, masks, training/holdout and coefficients in each resample."},
+  "validation": "Compare sampled means to full physical traces for the L8 identical anchor and mesh. Leave out each of the four sampling seeds in turn. Keep the fractions of positive identifiable lengths and the 16/84 percentiles conditional on positivity.",
+  "interpretation": "Estimates describe the sparse measured t<=3 grid. Four separating distances with W at site 1 are an ancillary size control and are outside the finite-beta registered evidence."
+}
