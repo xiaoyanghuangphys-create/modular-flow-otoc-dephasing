@@ -1,0 +1,7 @@
+{
+  "purpose": "Supplemental longer-buffer check specified after core grids. No use in registered temperature fits.",
+  "L": 10, "beta": 1e-6, "window_width": 8, "buffers": [5,6], "end_width": 1,
+  "extra_digits": [13,26], "maximum_relative_change": 1e-7,
+  "method": "exact integer thermal-path moments and blocked trace power series",
+  "smoke": {"L": 6, "width":4, "buffers":[1,2]}
+}
