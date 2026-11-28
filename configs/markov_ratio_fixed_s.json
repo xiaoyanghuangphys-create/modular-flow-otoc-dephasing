@@ -1,0 +1,7 @@
+{
+  "purpose": "Supplemental independent fixed-s check of the commutator local-length prediction and signed regulated loss after the rational coefficient analysis.",
+  "L": 6, "s":1, "betas":["0.01","0.0001","0.000001"], "distances":[1,2,3], "probes":["XX","ZZ"],
+  "geometry":"Centered proper physical singleton clusters. For the static comparator use b=1,2. The same full spin density matrix supplies all four signals and CMI.",
+  "extra_digits":[20,33],
+  "smoke":{"L":4,"betas":["0.0001"],"distances":[1,2]}
+}
