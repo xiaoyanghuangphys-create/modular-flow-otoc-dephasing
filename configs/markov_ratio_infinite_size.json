@@ -1,0 +1,13 @@
+{
+  "purpose": "Separate exploratory physical beta=0 size extension, declared before examining its values. No extrapolation from this grid alone.",
+  "sizes":[8,14,16],
+  "times":[0,0.5,0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3],
+  "probe":["XX","ZZ"],
+  "fixed_origin":1,
+  "max_x":11,
+  "right_padding":1,
+  "seeds":[10719,79432,281904,41928],
+  "samples_per_seed":4,
+  "tolerance":1e-13,
+  "scaling":"Full physical Hilbert space, Schrödinger-vector Chebyshev propagation. Random sampling of computational or all-X basis columns of W(t); sample standard errors and individual columns saved. Each seed draws with replacement. At L=8 verify against the deterministic complete-basis Frobenius trace. Different placement (fixed origin) from centered production ED."
+}
