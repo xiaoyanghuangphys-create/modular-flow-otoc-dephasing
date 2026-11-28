@@ -185,6 +185,18 @@ def run(out,smoke):
     fx.set(xlabel='Held-out log RMSE',title='Four hottest temperatures held out')
     fig.suptitle('Sensitivity of the descriptive comparison • centered L = 10 • overlapping windows are dependent',fontsize=12)
     style(axs);writefig(fig,figs,'ratio_robustness')
+    local=list(read(dat/'clock_local.csv'))
+    fig,axs=plt.subplots(1,2,figsize=(9,3.8),layout='constrained')
+    for probe,color in COL.items():
+        for x,m in [(1,'o'),(2,'s')]:
+            for ax,name in zip(axs,['C','G_delta']):
+                rr=sorted([r for r in local if r['probe']==probe and int(r['x'])==x and r['signal']==name and r['branch']=='positive'],key=lambda q:val(q,'beta'))
+                if rr:ax.plot([np.log(1/val(r,'beta')) for r in rr],[val(r,'R_local') for r in rr],m+'-',c=color,label=f'{probe}, x={x}→{x+1}',ms=4)
+    for ax,title in zip(axs,['Squared commutator','Signed time-zero-subtracted trace']):
+        ax.axhline(1,color='.4',ls=':',label='Equal local and buffer lengths')
+        ax.set(title=title,xlabel='log(1/β)',ylabel='Local length / CMI b=1:2 length')
+    fig.suptitle('Same finite chain and s = 1 • separate positive branches only')
+    style(axs);writefig(fig,figs,'ratio_fixed_s_local')
     trends=list(read(dat/'temperature_trends.csv'))
     counts=defaultdict(Counter)
     for r in trends:

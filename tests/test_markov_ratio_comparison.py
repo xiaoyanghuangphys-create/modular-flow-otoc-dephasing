@@ -45,3 +45,15 @@ def test_fixed_modular_regulated_loss_starts_at_exact_power(probe,x,power,sign):
     loss=next(c for s,g,c in rows if g=='G_delta')
     assert all(v==0 for v in loss[:power])
     assert sign*loss[power]>0
+
+
+def test_same_state_clock_comparison_uses_static_and_dynamic_at_one_temperature():
+    from decimal import Decimal as D
+    from markov_ratio_fixed_s import thermal_data
+    b=D('.0001')
+    result=thermal_data(4,b,D(1),52,[1,2])
+    left,right=result['XX',1],result['XX',2]
+    assert float(left['CMI_b1']/b**6)==pytest.approx(.049,rel=1e-6)
+    assert float(left['CMI_b2']/b**10)==pytest.approx(.0046305,rel=1e-6)
+    assert float(right['C']/b**6)==pytest.approx(3.92,rel=1e-6)
+    assert float(right['G_delta']/b**6)==pytest.approx(6.3546875,rel=1e-6)
