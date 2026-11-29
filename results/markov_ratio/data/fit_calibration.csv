@@ -1,0 +1,4 @@
+model,param,probe,placement,generator,signal,L_values,windows,descriptive_planes,single_window_passes,contour_checked_passes,status,lam,kappa,a,v,lam_min,lam_max,kappa_min,kappa_max,static_rate,ratio
+synthetic_separable_below,fixed,synthetic,center,synthetic,G_F,16|20,48,46,40,24,credible_finite_size_front,1.7000260207886113,0.5500021241939204,1.8181747960802763,3.0909444636784973,1.6999829509908828,1.70007125470162,0.549984399944815,0.550009707840621,0.33343149595769006,0.6062367421696147
+synthetic_separable_above,fixed,synthetic,center,synthetic,G_F,16|20,48,46,40,24,credible_finite_size_front,1.7000122451502913,0.5499971733566653,1.8181911625053284,3.0909472402831017,1.6999794567414879,1.700030871932708,0.5499913920296305,0.5500132135476029,0.9999866407016055,1.8181668727470504
+synthetic_curved,fixed,synthetic,center,synthetic,G_F,16|20,48,44,0,0,no_exponential_regime_in_windows,,,,,,,,,,

@@ -1,0 +1,526 @@
+{
+  "base_revision": "6507d15b7011740e6d17fefed86f4d80bb409fdb",
+  "smoke": false,
+  "artifacts": {
+    "data/clock_local.csv": {
+      "bytes": 24017,
+      "sha256": "fd3a235a0cea29e22b6eebe8b7b9a5ecdf5f0bc88b7380d75dc43261ffbe05f3",
+      "script": "scripts/markov_ratio_fixed_s.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fixed_s.py --out OUTPUT"
+    },
+    "data/clock_precision.csv": {
+      "bytes": 3904,
+      "sha256": "4dce0214914b136ecef2b23a173ff9e2b3209cc3f62f543ea358aeaed024a08f",
+      "script": "scripts/markov_ratio_clock_check.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_clock_check.py --out OUTPUT"
+    },
+    "data/clock_series.csv": {
+      "bytes": 239332,
+      "sha256": "e66161e8951ae93e09a6655b989153e92faafc38f148383f89de79eaea218ccd",
+      "script": "scripts/markov_ratio_clock_series.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_clock_series.py --out OUTPUT"
+    },
+    "data/dynamic_clock_cells.csv": {
+      "bytes": 189765,
+      "sha256": "8fdf0b7c707d05e91c6f8d8cd7e95dc38a816c340f5e75d6f4889e0dfec2e827",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/dynamic_ed_anchors.csv": {
+      "bytes": 1529,
+      "sha256": "306e0df4d4c1dd7aa2e2dbc016616c4fa9a9eaf6d871a76a422b94eb1d8f9117",
+      "script": "scripts/markov_ratio_dynamic_anchors.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_anchors.py --out OUTPUT"
+    },
+    "data/dynamic_infinite_columns.csv": {
+      "bytes": 979863,
+      "sha256": "f0d67ac25275a566d747f322a38e38eec7ac1935472fec4bdd88a4f7830f1645",
+      "script": "scripts/markov_ratio_infinite_size.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_infinite_size.py --out OUTPUT"
+    },
+    "data/dynamic_infinite_rays.csv": {
+      "bytes": 62809,
+      "sha256": "7aaede806c8e452a7427af96f705b687f243d36e00c66bda8c3d9d114b437a55",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/dynamic_infinite_size.csv": {
+      "bytes": 46502,
+      "sha256": "d293a1d063d74da781e11b66219f6dd443a9134c963607c305f1536e9138f58b",
+      "script": "scripts/markov_ratio_infinite_size.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_infinite_size.py --out OUTPUT"
+    },
+    "data/dynamic_limit_errors.csv": {
+      "bytes": 106700,
+      "sha256": "9d745ab6942ab5df4511960dccc33f15f8de49a215eac42f5c879a690b2ac3a8",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/dynamic_mask_radii.csv": {
+      "bytes": 50253,
+      "sha256": "09a3917597fc96973024c30972974a9c3a11d3ad99c47a9f9f452c5ccd6a95f6",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/dynamic_measurements.csv.gz": {
+      "bytes": 8272427,
+      "sha256": "cd9bf0223d48bfa0e17f1b0daae35487693d482a617cb19bebab7cd0fcb5508c",
+      "script": "scripts/markov_ratio_dynamic.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic.py --out OUTPUT"
+    },
+    "data/dynamic_orientation.csv": {
+      "bytes": 6154,
+      "sha256": "0030c037fa2f4faf88dacc23ee8993e9d90212d5df3024cc30bd3bdb4a4ddc8f",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/dynamic_refinement.csv": {
+      "bytes": 437664,
+      "sha256": "3210e963c04c4402ffd13a1a87a8a9118c84d713c2848482167b99c546db8b07",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "data/envelope_loss.csv": {
+      "bytes": 701530,
+      "sha256": "4fc39ce8c334c371205f3a258f2e4b0ffbd22823ebb9be2a3b9adcec5766d160",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "data/fit_archive_grid_comparison.csv": {
+      "bytes": 61280,
+      "sha256": "ba7f458cfab764f80831998f60eb27c4a8a42347bc986f2cb3ad97694974de60",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_baseline.csv": {
+      "bytes": 5067,
+      "sha256": "31db7cc843e30a1f8704d0b988063e7d823100ebd5a1d9ebfd635657fab8ce63",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_calibration.csv": {
+      "bytes": 905,
+      "sha256": "65ecaa70301b1a632eda14d96801d0a089898af11cf12e8925d8514303103d76",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_column_windows.csv.gz": {
+      "bytes": 12793,
+      "sha256": "6291736ec7401ef556fa63fc827f1852fd705e94fb70231524acfe0aae1b1389",
+      "script": "scripts/markov_ratio_fit_columns.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_columns.py --out OUTPUT"
+    },
+    "data/fit_endpoint_stability.csv.gz": {
+      "bytes": 26711,
+      "sha256": "d7db544815c3a44a707ae4bfca7734f3538eedd8536e0c72d292cbce870eef79",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_exploratory_status.csv": {
+      "bytes": 263205,
+      "sha256": "62fe5001440669cd1319c3e995ac350e6a0edc4a1afacd7f6fe87a1124a490f0",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_families.csv": {
+      "bytes": 50682,
+      "sha256": "9e0496c1be5d0b604a352c49eb1bc0d8dd88e50378ba2d59ff42c14a96dfbe96",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_length_tangent.csv": {
+      "bytes": 29927,
+      "sha256": "ddf9a0631ecfcee7ed4d1c82d72e51fd1d699ee01c2f143e5aba13047d6abdd4",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_length_tangent_cells.csv": {
+      "bytes": 10951,
+      "sha256": "0dfb7e230ec15968c5a0ba7dbaf575b7c5e264a551c243efc43b4578494b15ce",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_limit.csv": {
+      "bytes": 88314,
+      "sha256": "29d71c40ec73c754b1a2e4ea57d51e839aca7a457f8da0b26d7c10b02b5f02cb",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_limit_corrections.csv.gz": {
+      "bytes": 464529,
+      "sha256": "f4ff5f3006aa1c5cdd98ffe5f780132cf18c55f63651400ebffd9e932dcdfbe2",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_local_slopes.csv.gz": {
+      "bytes": 6560090,
+      "sha256": "6135560d9a01d9ce96898dd00b1250556c71c0ca16b74e67511e27b2d052e8a1",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_native_axes.csv.gz": {
+      "bytes": 102384,
+      "sha256": "a88db5e86d1aaa9cf3cb4d8131aab1f1b57b7984425f662436609cdc90aae025",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_offset.csv.gz": {
+      "bytes": 94427,
+      "sha256": "cfec3e1d72461ff0c33075b4b232bc5f1238134716003c72a2b2c3773d637ac0",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_ray_rates.csv.gz": {
+      "bytes": 850682,
+      "sha256": "8e124acafdd0cd06eb3a4cf2da26fa04618cca3f607dd8b24fb814a24f397a5b",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_refinement.csv": {
+      "bytes": 43401,
+      "sha256": "87d155629193417264d0e55e369fb208262075170cc713af7acae59081f25828",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_registered.csv.gz": {
+      "bytes": 2158952,
+      "sha256": "7f1ed93484915d3e3a75eccfaf87c5412f8a46eb69021e28325c6f442cb9a3ae",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_size_comparisons.csv.gz": {
+      "bytes": 72650,
+      "sha256": "0dcd51d95be498b8546ac36bf2c6898c864055a26756fe806f5652810484938a",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_spatial_cuts.csv.gz": {
+      "bytes": 260498,
+      "sha256": "be2c388dd3cb507e261d2b2eb607e4f6c686e13375a9ff1b4a002a4c90266dc6",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_thermal_derivative.csv": {
+      "bytes": 214957,
+      "sha256": "240fb45659898c558b6c9589026d5558bdccc479a137d1499a36ada24d092f88",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "data/fit_thresholds.csv.gz": {
+      "bytes": 109309,
+      "sha256": "1d021b5435a20a9b728fe52887dab47b048dbd868a1270684de84cd2ce0ed11f",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/fit_windows.csv.gz": {
+      "bytes": 11676071,
+      "sha256": "1e79c118200acdcc39231fda533ea6fe098d1e1cfb174806a1efb29333f9667f",
+      "script": "scripts/markov_ratio_fit.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUTPUT"
+    },
+    "data/main_comparison.csv": {
+      "bytes": 82194,
+      "sha256": "04265e5e403404848f7bda4e6c5249d05a4c2d5bdc2cea6121be0bb161dc7bad",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "data/ratios.csv.gz": {
+      "bytes": 14978011,
+      "sha256": "785124c974554f1be80963cb270adc8c8d5b04b074a23da793890a5f0bad49a0",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "data/static_by_temperature.csv": {
+      "bytes": 7857,
+      "sha256": "044d989d34aa79806719a82110ea6c0714c1b6b72a680aae5fb6c6b2e94e8c75",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_coefficients.csv": {
+      "bytes": 1836,
+      "sha256": "89c51e112411b078ce127d8b90d620c230ba2e88dcedb315f11c2ad94f15b411",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_ed.csv": {
+      "bytes": 181962,
+      "sha256": "eb028053ca310661dce02390d38c0364825a3ce89db3402c88fe719625f349ef",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_fits.csv": {
+      "bytes": 463402,
+      "sha256": "344731467e2cc5998334efc278bac23c6f8b50495e619e80d75ba45dffa43da3",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_long.csv": {
+      "bytes": 1144,
+      "sha256": "9161a7db82e6cff508af805207cdbe4fa97ef87209f861f014b68c33d6536b41",
+      "script": "scripts/markov_ratio_static_long.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static_long.py --out OUTPUT"
+    },
+    "data/static_powers.csv": {
+      "bytes": 43814,
+      "sha256": "d027d1c021e451c1365fadbaee3be62a4eb9fd56a5c3e2788936ef4f56ee2ab8",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_precision.csv": {
+      "bytes": 75613,
+      "sha256": "eaa0522ff677652853e8ebe93f29112435773bed10588c72c3f3313256b7a751",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_rates.csv": {
+      "bytes": 288541,
+      "sha256": "a18155f8c16ff24936a263119feb6e9ee8fc66769a999c443dde1245a447773d",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_size_drift.csv": {
+      "bytes": 23536,
+      "sha256": "9cfabc0c675b50811573b0d84a1b0c65ba3f98aa4240333fd11c3cf6b569b31a",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/static_tfim.csv": {
+      "bytes": 124585,
+      "sha256": "8d4f0255f3665c5304376599957f023715a7927a977d2cdf54b0ea6837e4ea51",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "data/temperature_models.csv.gz": {
+      "bytes": 226747,
+      "sha256": "2f32c9454abe1cd2bad59784f0dd7cdbd8e4e739a26587f184d667dc7b9e9944",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "data/temperature_slopes.csv.gz": {
+      "bytes": 609610,
+      "sha256": "fc48b06e4827eec56cc1f9dec58fc38752740a6292c889709822e290f63deb91",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "data/temperature_trends.csv": {
+      "bytes": 1814677,
+      "sha256": "355e628788d4fc0c2c5795d62d02534b37a91a8183ec56a73b2dd837359d5c6b",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "data/uniform_bounds.csv": {
+      "bytes": 706,
+      "sha256": "9e81c467a2a6e6f30c362be191d9e9de0b70c04fa107248349ddd6f87e08a8c2",
+      "script": "scripts/markov_ratio_compare.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUTPUT"
+    },
+    "figures/dynamic_infinite_limit.pdf": {
+      "bytes": 42614,
+      "sha256": "3b5ef79f0f1f0b2e7b954ca9136827e0d31fe69a3e3d249a928fd28748157812",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "figures/dynamic_infinite_limit.png": {
+      "bytes": 244725,
+      "sha256": "e84df4ed0a4da25cba1e64a606e4990cf770eb9d847f3e2713f00573746d7458",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "figures/dynamic_infinite_rays.pdf": {
+      "bytes": 33485,
+      "sha256": "bed4d863d0c2b3475710727868c2ea5b77612372ff91a92295a9fcde697c8d20",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "figures/dynamic_infinite_rays.png": {
+      "bytes": 123976,
+      "sha256": "487dec76328749562954f612770fe02bed4930c12212cb1b2150a228fd2f3562",
+      "script": "scripts/markov_ratio_dynamic_validation.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUTPUT"
+    },
+    "figures/fit_column_size.pdf": {
+      "bytes": 25971,
+      "sha256": "c96606fb467df63bf3e78be2e30ceb7a1bf9fa55b16f81b8e330ed93ef173374",
+      "script": "scripts/markov_ratio_fit_columns.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_columns.py --out OUTPUT"
+    },
+    "figures/fit_column_size.png": {
+      "bytes": 181233,
+      "sha256": "4d5053ee663898fae8f26b702481d9403a54a125c4211b2a5e0ff6b63bb92af1",
+      "script": "scripts/markov_ratio_fit_columns.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_columns.py --out OUTPUT"
+    },
+    "figures/fit_high_temperature.pdf": {
+      "bytes": 47354,
+      "sha256": "dd852202b9a44458782f20ef4d09aef439a45ec6b0b2fee617a2d8b68d27c66e",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/fit_high_temperature.png": {
+      "bytes": 205863,
+      "sha256": "2ad18e51566b771b84c61f879a6a2501551d957efe2321e765f0c61c7e57a606",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/fit_ray_drift.pdf": {
+      "bytes": 44952,
+      "sha256": "be249ab074baae387c85b66688562e2d25386ec7599a13bbaba7166a34910258",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/fit_ray_drift.png": {
+      "bytes": 379506,
+      "sha256": "dc5660d504b9e75f1eae0d4154e654dda8b3401a2e16b43a0ba89962d648c4df",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/fit_spacetime.pdf": {
+      "bytes": 98951,
+      "sha256": "b28ac6962c73fb4f868e35b3b62964d244894e94ca88a2cd76660f3c2a08c6a4",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/fit_spacetime.png": {
+      "bytes": 242789,
+      "sha256": "c9ba5df300a32ea54b9de7f64998fdd772fb5b19fe86dd1a0aee2f513386afd2",
+      "script": "scripts/markov_ratio_fit_plot.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUTPUT"
+    },
+    "figures/ratio_clocks.pdf": {
+      "bytes": 39317,
+      "sha256": "d764a182e58614c9e546fae91b13c6994e9a6d7d2ac52ade369f7686199f1349",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_clocks.png": {
+      "bytes": 307727,
+      "sha256": "2665f0e6de94f221c3de17db95fb36512203b70ded366a046bdccd62bca0e831",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_fixed_s_local.pdf": {
+      "bytes": 22469,
+      "sha256": "c1e5b90ed80be70dfa659e41500749b90c08fe14a51a43404f5bbc6a55071022",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_fixed_s_local.png": {
+      "bytes": 109676,
+      "sha256": "c3d13aac3666a3af2b9a466a9295dab981d11542c4edd17fb063a93a0bdf721b",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_robustness.pdf": {
+      "bytes": 37513,
+      "sha256": "fa0120b45b48039c9f58bb38fd3ab45214e4b9c2fa970446904de67aff3daa21",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_robustness.png": {
+      "bytes": 264993,
+      "sha256": "1ab13b6ee63b4b4d1cc22205bffac2434535d7889e9db857f177257597df7aa9",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_temperature.pdf": {
+      "bytes": 45892,
+      "sha256": "37a94b1f47e4cda7c1a47ac6f2f5ba34d1a8e7077553bc27d8b9e53d4d5d3b42",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/ratio_temperature.png": {
+      "bytes": 264546,
+      "sha256": "b9d6673880f37da6475f526472bf2716916f88e0371fdbae780ff1c3b90a679a",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    },
+    "figures/static_temperature.pdf": {
+      "bytes": 46415,
+      "sha256": "a9e41e89d4ce32b89f428dc94fd23e5b2ee231a32d44b80b1bfe61fc55741a96",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "figures/static_temperature.png": {
+      "bytes": 249737,
+      "sha256": "3e9281ef4747cb2a85e0a1d180a2915393c79d257ad9a8297055a7a7fbe2ef6a",
+      "script": "scripts/markov_ratio_static.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_static.py --out OUTPUT"
+    },
+    "summary.json": {
+      "bytes": 14644,
+      "sha256": "15d59b40338c640787f588847434032b461e888fc5001f8a464bfc07f747427d",
+      "script": "scripts/markov_ratio_summary.py",
+      "command": "PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUTPUT"
+    }
+  },
+  "input_sha256": {
+    "configs/markov_bound_fit.json": "8cdc6b1c4ebbeb9d88fa5120b731a50fcc26cda4bcd892c1f450632b6da1061d",
+    "configs/markov_bound_gibbs_dynamics.json": "08bf8b621bafbd3ee7cc393295283687bb9eca785bf5591df51b27ccc1391e10",
+    "configs/markov_bound_static.json": "b1d2c4d4a586c1d84bbb784152dd1de6c9944895820aa2c63a845c5868444acd",
+    "configs/markov_ratio.json": "7d95845a7be087cc42ca2641c6b1f83a8b03e9515ce9b1a37021c5264d9d61be",
+    "configs/markov_ratio_column_fit.json": "d8ed310627ebdc7cd26db1f5473d23ca6f50f100cd73744869a36b35f4468aca",
+    "configs/markov_ratio_dynamic.json": "315f617757fb109461c988a97bea1af2c55592c2a1bc51f825296b42897bcfd3",
+    "configs/markov_ratio_fit.json": "1685a98135a4998d32e421c0f7c851d3c2ae5dcf75e69ff4fa2931698e34a8ba",
+    "configs/markov_ratio_fixed_s.json": "65133479df85ca225d9c40e5952be35c306b3ea948e7b48ac358ad69bc7174db",
+    "configs/markov_ratio_infinite_size.json": "90454aee8bc58c1ae51e4d33e55b3540ffece9f2e2e4d5856066f3d5c4137566",
+    "configs/markov_ratio_static.json": "9c3e6d4fbbe1c7b6456837b67a36d8f6790f0a23b46108bcc8406ee88e9a7ebc",
+    "configs/markov_ratio_static_long.json": "62123c272d619844a7b3a8219801c6df0b86f56c2aa2064681831721cb4935e5",
+    "requirements.txt": "cd438fa2178aea15bb13f6ee41fed7bd535bd131e84863e52e5da7c633d5e02b",
+    "results/markov_bound/data/dynamic_gibbs.csv": "0a889c4efdd749918a9d11ffdc0b4d192b1b23b8b68d9abee1edead9334aed8c",
+    "results/markov_bound/data/dynamic_ultrahot.csv": "c6733c0098bb5417bef48a5da8c1fc34a765933ef8bfde096076b941a5f86197",
+    "results/markov_bound/data/front_sliding_quartets.csv.gz": "479803c98f524c7fb4d38f1a4d7c2d036982e9d1bc153c59cb3c77f5d45a56a9",
+    "results/markov_bound/data/joint_windows.csv.gz": "50db8e3ee65dc456cb0eade612f0b81fc57867cbd0dfef5ee8f383845451506a",
+    "results/markov_bound/data/static_gaussian.csv": "5e43fc0674a2d85e591b725408fb3b79102ddd5ca011be7c3e412593ec65c5c1",
+    "results/markov_bound/data/static_precision.csv": "9fb0b66705dc829a1de40392ea90b07246bbaabb65d9cc6acb3de90135108240",
+    "results/markov_bound/data/static_quantum.csv": "3a4ce38ff8b549d3cef814fc28f67e2de4ade43f500614c7bb81955b4204691a",
+    "scripts/markov_bound_fit.py": "8d74b0912dd6635ffa64c06c402132bf43589c01a61b92ee3e9467572f7bf4de",
+    "scripts/markov_bound_gibbs_dynamics.py": "61ce3454d25fe562bcb0e311e899b334e405f755fb41e609709667d22f256b23",
+    "scripts/markov_bound_static.py": "04732be6566c0a0b6788326cf3b5ea65804e3a3d846249d5f2c92446d09ae400",
+    "scripts/markov_bound_static_analysis.py": "c7fa7fd499a2b8638db9987ebb3c088cf2c7151a759abf72fd1316fb61a333e3",
+    "scripts/markov_bound_static_gaussian.py": "d76db32c0faa791086b4b89d73b3f9480fd2a98da9f0cf9ec770247220a3ca82",
+    "scripts/markov_bound_static_precision.py": "42ee8bf54ede3d73f46fe2bd5961e8c927aea3e3f0e955d9b11a64c2a1dddce2",
+    "scripts/markov_ratio_clock_check.py": "dbcb1afbd7c22f40dad103cc5287f8caf0f731823a30108188f346f15f3ead64",
+    "scripts/markov_ratio_clock_series.py": "ca413034f4a30390827f6d83a94fd3b58e5f6d53e475776b815e0f4b053e7990",
+    "scripts/markov_ratio_compare.py": "376c9c87f9ecfe2ccfe6bbb28643c47d260fb68265a82cd1ab14d94ef4c9abf0",
+    "scripts/markov_ratio_dynamic.py": "db17c18f207ade8201dfdb728b76c5f14af8acd43dcc7c606a47941f793cfa8a",
+    "scripts/markov_ratio_dynamic_anchors.py": "aafee830d19bc77376ce35758663ee678ff6020f29084d0af16315b1134afc2b",
+    "scripts/markov_ratio_dynamic_validation.py": "892dba93b3ae807bbbb79709cfc249c31e51c47b16f27ae7fdcdc07a7e009ca9",
+    "scripts/markov_ratio_fit.py": "04767e74ace0bb3b68a9b0fc003c98b28edb7b4c81829b1c46c7f38742f10988",
+    "scripts/markov_ratio_fit_columns.py": "b03cea3d7abae3b04209c8b7fa3687a4cb0f5f6e18e6bc8d70c8c9a46d70c10c",
+    "scripts/markov_ratio_fit_plot.py": "f65c2e19932fb1ae96f520938726246f323c4ba53efaeeac7fa268c7fb022042",
+    "scripts/markov_ratio_fixed_s.py": "0679346d231639e20ea0087659b78e2ba8ad62a9d4e44052a4502f25b9892a66",
+    "scripts/markov_ratio_infinite_size.py": "0ccb8b560bee18c760eac5f7dd2b40fdf08de69dae569224bff0f547d9d9df8e",
+    "scripts/markov_ratio_projected.py": "85fcab0f2eed41b8ca392bdd327800b3c84f347090d53082137e8b5729c28db4",
+    "scripts/markov_ratio_reproduce.py": "8b66827fe1a1d7a1ef1694a26550165adccc84cdae6838a750992f62590470f1",
+    "scripts/markov_ratio_static.py": "1f92896651cb5916d912bfacb16f5b5fa33b46ba02e2a888f7090c325696e003",
+    "scripts/markov_ratio_static_long.py": "bf8ec6b56033b1e1180bebc1c8a38c18ca066e1d0f0dbf31c0131032ef6d1558",
+    "scripts/markov_ratio_summary.py": "c2a5ed065bb3804802aaacece741672f3ed229794aaf3ff632572219f704c059",
+    "scripts/markov_ratio_verify.py": "4843690631a18eff39418593a2a712e26cf207106da156d25fbd5bf5ebdba18b",
+    "scripts/transition_manifest.py": "5870d41214a9858fe23b8e0b8b8efc516a35e929b1fdd70c7a8878a6595a4666",
+    "src/modular_otoc/bound_io.py": "55227e4893de8f377179e9a749922561893b492118218c9fac80b9b948fe4a42",
+    "src/modular_otoc/bulk.py": "967b98ff2f8ff075c8c945960770c7ab1ffc9d4935f2a498fd8a155689ce3338",
+    "src/modular_otoc/markov_front.py": "7c986814b70257a169b420a021c485ece4d8ff7c984a2903acf6979f5a918428",
+    "src/modular_otoc/markov_gaussian.py": "2c21b7f4bc9f82db1db890f25443c4127fd8130f65ada4f1acd3f30636138f8b",
+    "src/modular_otoc/markov_static.py": "85c26b6abe2c784017d5737bf92945584e43bafb98f16c69837f00445e34786b",
+    "src/modular_otoc/probabilities.py": "38c1fb00f2635690648ff8c08ed824d0aeb77d92567c558ae3c07745848c94a4",
+    "src/modular_otoc/quantum_flow.py": "b82ce31c21971c2652ecbfe166f354a6e51b960e7294eeabacb04141dfbcdad8",
+    "src/modular_otoc/ratio_projected.py": "ef2cfe8395f10386a4ca3e66d00b359c55213a659b3852c9d662185096dc0231",
+    "src/modular_otoc/ratio_static.py": "7767d69f3783a625df69c59ece4eb1fe8d2c83366a8f6b8fd2d31a7e7f582753",
+    "src/modular_otoc/statics.py": "f5dc8251f770ef42bd6510ede7a092129c6d08cc4d6cbfad697b1eebb13a1e66"
+  },
+  "checks": {
+    "counts": {
+      "archival_reproductions": 16,
+      "beta_zero_modular": 2655,
+      "beta_zero_physical": 4907,
+      "decimal_dynamic_comparisons": 16,
+      "distinct_finite_betas": 34,
+      "figure_pairs": 11,
+      "finite_beta_rows": 126344,
+      "positive_static_rates": 1359,
+      "ratio_table_rows": 678092,
+      "resolved_effective_comparisons": 355784
+    },
+    "max_signed_identity_abs": 2.220446049250313e-16
+  }
+}

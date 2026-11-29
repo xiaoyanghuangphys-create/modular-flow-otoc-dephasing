@@ -1,0 +1,521 @@
+{
+  "base_revision": "6507d15b7011740e6d17fefed86f4d80bb409fdb",
+  "source_counts": {
+    "archive": 21024,
+    "frozen": 3192,
+    "infinite_physical": 2736,
+    "new": 126944
+  },
+  "fit_windows": 153896,
+  "descriptive_positive_pairs": 47832,
+  "registered_decisions": {
+    "no_exponential_regime_in_windows": 374,
+    "unresolved_coverage": 192,
+    "unresolved_contours_or_size": 4
+  },
+  "maximum_same_cell_clock_difference": {
+    "kappa": 2.84217094304e-14,
+    "relative_lambda": 1.89934537597e-13
+  },
+  "high_temperature_common_cells_nominal": [
+    {
+      "probe": "XX",
+      "a": 0.229929678518,
+      "points": 64,
+      "temperatures": 13
+    },
+    {
+      "probe": "ZZ",
+      "a": 0.241049358372,
+      "points": 64,
+      "temperatures": 13
+    }
+  ],
+  "representative_infinite_temperature": {
+    "XX": 0.229929677209,
+    "ZZ": 0.241049357881
+  },
+  "representative": [
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 1e-06,
+      "T": 1000000.0,
+      "xi_eff": 0.017354724308526366,
+      "a_eff": 0.229929678518,
+      "ratio": 13.24882345754324,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.15202435463279998,
+      "a_q50": 0.183178114876,
+      "a_q90": 0.2257598234344,
+      "n_overlapping_windows": 30,
+      "test_log_RMSE": 1.38979767006,
+      "alt_log_RMSE": 0.191287461633,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "36",
+      "holdout": "29"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.01,
+      "T": 100.0,
+      "xi_eff": 0.04812320850597316,
+      "a_eff": 0.229952181068,
+      "ratio": 4.778405019263373,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.15203898740549998,
+      "a_q50": 0.1831907336085,
+      "a_q90": 0.2257825256947,
+      "n_overlapping_windows": 30,
+      "test_log_RMSE": 1.23594147874,
+      "alt_log_RMSE": 0.160884568802,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "36",
+      "holdout": "28"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.1,
+      "T": 10.0,
+      "xi_eff": 0.08631956455774942,
+      "a_eff": 0.231024658834,
+      "ratio": 2.676388140019406,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.15684617599470002,
+      "a_q50": 0.19535813770100002,
+      "a_q90": 0.2353496728758,
+      "n_overlapping_windows": 30,
+      "test_log_RMSE": 1.2216130996,
+      "alt_log_RMSE": 0.162317716583,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "36",
+      "holdout": "28"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.2,
+      "T": 5.0,
+      "xi_eff": 0.11291892519750256,
+      "a_eff": 0.234820683446,
+      "ratio": 2.0795511738646404,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.1425891544036,
+      "a_q50": 0.229369236217,
+      "a_q90": 0.6597697877287999,
+      "n_overlapping_windows": 29,
+      "test_log_RMSE": 1.30481834663,
+      "alt_log_RMSE": 0.265157083606,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "36",
+      "holdout": "29"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.7,
+      "T": 1.4285714285714286,
+      "xi_eff": 0.23131154086352215,
+      "a_eff": 0.457863000964,
+      "ratio": 1.9794213434173056,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.26517992871060003,
+      "a_q50": 0.556499759992,
+      "a_q90": 1.954903265376,
+      "n_overlapping_windows": 15,
+      "test_log_RMSE": 1.35823178399,
+      "alt_log_RMSE": 0.94631631892,
+      "best_alternative": "power_distance",
+      "status": "train_error|prediction|alternative|lambda_spread|kappa_spread|mixed",
+      "train": "37",
+      "holdout": "48"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 1.0,
+      "T": 1.0,
+      "xi_eff": 0.30619764229644936,
+      "a_eff": 0.714995800759,
+      "ratio": 2.3350793800912655,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.36539786535790003,
+      "a_q50": 0.656222784945,
+      "a_q90": 1.107476532685,
+      "n_overlapping_windows": 12,
+      "test_log_RMSE": 0.691337013799,
+      "alt_log_RMSE": 0.694054277167,
+      "best_alternative": "stretched_distance",
+      "status": "train_error|prediction|lambda_spread|kappa_spread|mixed",
+      "train": "40",
+      "holdout": "53"
+    },
+    {
+      "L": 10,
+      "probe": "XX",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 2.0,
+      "T": 0.5,
+      "xi_eff": 0.5546078269091993,
+      "a_eff": 2.71951386406,
+      "ratio": 4.903489875387641,
+      "a_infinity": 0.229929677209,
+      "a_q10": 0.398164431009,
+      "a_q50": 2.55715170209,
+      "a_q90": 4.79704606166,
+      "n_overlapping_windows": 11,
+      "test_log_RMSE": 1.62527451812,
+      "alt_log_RMSE": 1.57866184368,
+      "best_alternative": "quadratic_time",
+      "status": "rise|train_error|prediction|lambda_spread|kappa_spread|mixed",
+      "train": "65",
+      "holdout": "69"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 1e-06,
+      "T": 1000000.0,
+      "xi_eff": 0.017354724308526366,
+      "a_eff": 0.241049358372,
+      "ratio": 13.889552728508201,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.16130222732379998,
+      "a_q50": 0.18973314922,
+      "a_q90": 0.2280204800685,
+      "n_overlapping_windows": 34,
+      "test_log_RMSE": 1.31286292067,
+      "alt_log_RMSE": 0.261714970747,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "37",
+      "holdout": "27"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.01,
+      "T": 100.0,
+      "xi_eff": 0.04812320850597316,
+      "a_eff": 0.241062596982,
+      "ratio": 5.009279398984354,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.1613128137413,
+      "a_q50": 0.1897441451525,
+      "a_q90": 0.2280307915854,
+      "n_overlapping_windows": 34,
+      "test_log_RMSE": 1.31263535258,
+      "alt_log_RMSE": 0.261640648009,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "37",
+      "holdout": "27"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.1,
+      "T": 10.0,
+      "xi_eff": 0.08631956455774942,
+      "a_eff": 0.241941164231,
+      "ratio": 2.8028543177964806,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.1598443152042,
+      "a_q50": 0.190742616221,
+      "a_q90": 0.2289908204548,
+      "n_overlapping_windows": 34,
+      "test_log_RMSE": 1.27655644734,
+      "alt_log_RMSE": 0.257018785269,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "37",
+      "holdout": "28"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.2,
+      "T": 5.0,
+      "xi_eff": 0.11291892519750256,
+      "a_eff": 0.244574536843,
+      "ratio": 2.165930435622047,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.1689525500724,
+      "a_q50": 0.1899795896665,
+      "a_q90": 0.231261832628,
+      "n_overlapping_windows": 34,
+      "test_log_RMSE": 1.24041563915,
+      "alt_log_RMSE": 0.251791404564,
+      "best_alternative": "quadratic_ray",
+      "status": "train_error|prediction|alternative|lambda_spread|mixed",
+      "train": "37",
+      "holdout": "28"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 0.7,
+      "T": 1.4285714285714286,
+      "xi_eff": 0.23131154086352215,
+      "a_eff": 0.378036362743,
+      "ratio": 1.634316910136568,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.3141008009444,
+      "a_q50": 0.534034676531,
+      "a_q90": 1.4040893761239996,
+      "n_overlapping_windows": 29,
+      "test_log_RMSE": 0.410946130682,
+      "alt_log_RMSE": 0.5286652718,
+      "best_alternative": "stretched_distance",
+      "status": "train_error|prediction|lambda_spread|mixed",
+      "train": "44",
+      "holdout": "31"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 1.0,
+      "T": 1.0,
+      "xi_eff": 0.30619764229644936,
+      "a_eff": 0.613667630205,
+      "ratio": 2.004155308324907,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.361620955001,
+      "a_q50": 0.688363347729,
+      "a_q90": 1.27517301217,
+      "n_overlapping_windows": 21,
+      "test_log_RMSE": 1.03440811886,
+      "alt_log_RMSE": 1.01337184673,
+      "best_alternative": "stretched_distance",
+      "status": "train_error|prediction|lambda_spread|kappa_spread|mixed",
+      "train": "41",
+      "holdout": "52"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 2.0,
+      "T": 0.5,
+      "xi_eff": 0.5546078269091993,
+      "a_eff": 1.55785637413,
+      "ratio": 2.8089332651719916,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.131565334702,
+      "a_q50": 0.3583869006,
+      "a_q90": 5.257119834672002,
+      "n_overlapping_windows": 13,
+      "test_log_RMSE": 1.62121618897,
+      "alt_log_RMSE": 1.7282066763,
+      "best_alternative": "stretched_distance",
+      "status": "train_error|prediction|lambda_spread|kappa_spread|mixed",
+      "train": "41",
+      "holdout": "51"
+    },
+    {
+      "L": 10,
+      "probe": "ZZ",
+      "signal": "G_F",
+      "clock": "physical",
+      "beta": 3.0,
+      "T": 0.3333333333333333,
+      "xi_eff": 0.725260334385013,
+      "a_eff": 1.24808116299,
+      "ratio": 1.7208733248155845,
+      "a_infinity": 0.241049357881,
+      "a_q10": 0.135758503607,
+      "a_q50": 0.426120071949,
+      "a_q90": 9.24203679468,
+      "n_overlapping_windows": 11,
+      "test_log_RMSE": 1.56316532958,
+      "alt_log_RMSE": 1.58875913485,
+      "best_alternative": "quadratic_time",
+      "status": "train_error|prediction|lambda_spread|kappa_spread|mixed",
+      "train": "44",
+      "holdout": "37"
+    }
+  ],
+  "overlapping_window_counts": {
+    "intermediate/modular/G_F/a": {
+      "nonmonotonic": 75,
+      "unresolved": 47,
+      "decreases with beta": 1,
+      "increases with beta": 5
+    },
+    "intermediate/modular/G_F/ratio": {
+      "nonmonotonic": 74,
+      "unresolved": 47,
+      "decreases with beta": 6,
+      "increases with beta": 1
+    },
+    "hot/modular/G_F/a": {
+      "unresolved": 128
+    },
+    "hot/modular/G_F/ratio": {
+      "unresolved": 128
+    },
+    "intermediate/ray_modular/G_F/a": {
+      "nonmonotonic": 20,
+      "unresolved": 75,
+      "increases with beta": 1
+    },
+    "intermediate/ray_modular/G_F/ratio": {
+      "nonmonotonic": 17,
+      "unresolved": 75,
+      "decreases with beta": 3,
+      "increases with beta": 1
+    },
+    "hot/ray_modular/G_F/a": {
+      "unresolved": 96
+    },
+    "hot/ray_modular/G_F/ratio": {
+      "unresolved": 96
+    },
+    "intermediate/modular/G_delta/a": {
+      "increases with beta": 54,
+      "nonmonotonic": 71,
+      "unresolved": 3
+    },
+    "intermediate/modular/G_delta/ratio": {
+      "nonmonotonic": 86,
+      "unresolved": 3,
+      "decreases with beta": 38,
+      "increases with beta": 1
+    },
+    "hot/modular/G_delta/a": {
+      "unresolved": 128
+    },
+    "hot/modular/G_delta/ratio": {
+      "unresolved": 128
+    },
+    "intermediate/ray_modular/G_delta/a": {
+      "increases with beta": 37,
+      "unresolved": 59
+    },
+    "intermediate/ray_modular/G_delta/ratio": {
+      "nonmonotonic": 24,
+      "unresolved": 59,
+      "increases with beta": 10,
+      "decreases with beta": 3
+    },
+    "hot/ray_modular/G_delta/a": {
+      "unresolved": 96
+    },
+    "hot/ray_modular/G_delta/ratio": {
+      "unresolved": 96
+    },
+    "intermediate/physical/G_F/a": {
+      "nonmonotonic": 65,
+      "increases with beta": 17,
+      "unresolved": 110
+    },
+    "intermediate/physical/G_F/ratio": {
+      "nonmonotonic": 79,
+      "increases with beta": 2,
+      "unresolved": 110,
+      "decreases with beta": 1
+    },
+    "hot/physical/G_F/a": {
+      "constant within tolerance": 69,
+      "decreases with beta": 10,
+      "increases with beta": 3,
+      "unresolved": 110
+    },
+    "hot/physical/G_F/ratio": {
+      "decreases with beta": 82,
+      "unresolved": 110
+    },
+    "intermediate/ray_physical/G_F/a": {
+      "nonmonotonic": 44,
+      "unresolved": 126,
+      "increases with beta": 22
+    },
+    "intermediate/ray_physical/G_F/ratio": {
+      "nonmonotonic": 59,
+      "unresolved": 126,
+      "decreases with beta": 7
+    },
+    "hot/ray_physical/G_F/a": {
+      "constant within tolerance": 62,
+      "unresolved": 127,
+      "decreases with beta": 3
+    },
+    "hot/ray_physical/G_F/ratio": {
+      "decreases with beta": 65,
+      "unresolved": 127
+    },
+    "intermediate/physical/G_delta/a": {
+      "nonmonotonic": 51,
+      "increases with beta": 31,
+      "unresolved": 110
+    },
+    "intermediate/physical/G_delta/ratio": {
+      "nonmonotonic": 22,
+      "decreases with beta": 60,
+      "unresolved": 110
+    },
+    "hot/physical/G_delta/a": {
+      "constant within tolerance": 74,
+      "increases with beta": 3,
+      "unresolved": 110,
+      "decreases with beta": 5
+    },
+    "hot/physical/G_delta/ratio": {
+      "decreases with beta": 82,
+      "unresolved": 110
+    },
+    "intermediate/ray_physical/G_delta/a": {
+      "increases with beta": 54,
+      "unresolved": 126,
+      "nonmonotonic": 12
+    },
+    "intermediate/ray_physical/G_delta/ratio": {
+      "nonmonotonic": 8,
+      "unresolved": 126,
+      "decreases with beta": 58
+    },
+    "hot/ray_physical/G_delta/a": {
+      "constant within tolerance": 62,
+      "unresolved": 127,
+      "decreases with beta": 3
+    },
+    "hot/ray_physical/G_delta/ratio": {
+      "decreases with beta": 65,
+      "unresolved": 127
+    }
+  },
+  "qualified_physical_front": false,
+  "static_fixed_buffer": "CMI=c_b beta^(4b+2) [1+O(beta^2)] at each finite L and fixed b. The uniform inverse rate has a separate logarithmic lower bound; coefficient 4 is not established uniformly."
+}

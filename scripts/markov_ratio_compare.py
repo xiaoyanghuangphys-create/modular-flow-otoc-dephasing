@@ -85,13 +85,18 @@ def model_predictions(model,xi,beta,a,xt,bt):
         ct={'c':np.exp(logc),'nu':nu}
         return np.exp(logc)*xt**nu,ct
     if model=='offset_power':
+        xmax=max(xi)
+        def prediction(z,x):
+            u=(x/xmax)**z[2]
+            return (1-u)*np.exp(z[0])+u*np.exp(z[1])
         def error(z):
-            return np.logaddexp(z[0], z[1]+z[2]*lx)-y
-        opt=least_squares(error,[np.log(min(a)/2),np.log(np.median(a)/np.median(xi)),1.],
-                          bounds=([-30,-35,.02],[20,35,12]),max_nfev=300)
+            return np.log(prediction(z,xi))-y
+        order=np.argsort(xi)
+        opt=least_squares(error,[y[order[0]],y[order[-1]],1.],
+                          bounds=([-30,-30,.02],[30,30,12]),max_nfev=300)
         if not opt.success:return None,{}
-        a0,c,nu=np.exp(opt.x[0]),np.exp(opt.x[1]),opt.x[2]
-        return a0+c*xt**nu,dict(a0=a0,c=c,nu=nu)
+        a0,end=np.exp(opt.x[:2]);nu=opt.x[2]
+        return prediction(opt.x,xt),dict(a0=a0,c=(end-a0)/xmax**nu,nu=nu)
     power={'finite_beta':1,'finite_beta2':2}[model]
     # Positive on the training interval. Endpoints can increase or decrease independently.
     scale=max(beta)**power
@@ -204,17 +209,23 @@ def envelope(data,stat):
             for tl,th in [(.25,2),(.5,4),(1,6)]:
                 if not tl<=t<=th:continue
                 for lam in [1.,2.]:
-                    k=val(s,'kappa')
-                    key=(L,beta,r['probe'],lo,hi,tl,th,lam,'positive' if g>0 else 'negative')
-                    logc=np.log(abs(g))+k*x-lam*t
-                    prev=extremes.get(key,(0,-np.inf,None,None,None))
-                    point=(logc,x,t,k) if logc>prev[1] else prev[1:]
-                    extremes[key]=(prev[0]+1,*point)
-    labels='L beta probe x_lo x_hi t_lo t_hi lambda_t sign'.split()
+                    trial=[('effective G2_1 b1:2',val(s,'kappa'))]
+                    mu=uniform_bound(beta)[0]
+                    if np.isfinite(mu):trial.append(('uniform rate lower bound',mu))
+                    domains=['all resolved']
+                    if 1e-6<=abs(g)<=1e-2:domains.append('small signal 1e-6..1e-2')
+                    for reference,k in trial:
+                        logc=np.log(abs(g))+k*x-lam*t
+                        for domain in domains:
+                            key=(L,beta,r['probe'],lo,hi,tl,th,lam,'positive' if g>0 else 'negative',reference,domain)
+                            prev=extremes.get(key,(0,-np.inf,None,None,None))
+                            point=(logc,x,t,k) if logc>prev[1] else prev[1:]
+                            extremes[key]=(prev[0]+1,*point)
+    labels='L beta probe x_lo x_hi t_lo t_hi lambda_t sign static_reference sampled_domain'.split()
     with (data/'envelope_loss.csv').open('w',newline='') as f:
-        writer=Table(f,[*labels,'points','minimum_log_prefactor','max_x','max_t','kappa_M_effective'])
+        writer=Table(f,[*labels,'points','minimum_log_prefactor','max_x','max_t','trial_static_rate'])
         for k,v in sorted(extremes.items()):
-            writer.put(dict(zip([*labels,'points','minimum_log_prefactor','max_x','max_t','kappa_M_effective'],[*k,*v])))
+            writer.put(dict(zip([*labels,'points','minimum_log_prefactor','max_x','max_t','trial_static_rate'],[*k,*v])))
 
 
 def run(out):

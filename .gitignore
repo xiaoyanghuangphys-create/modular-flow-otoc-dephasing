@@ -10,3 +10,5 @@ dist/
 results/.static-cache/
 results/.dyn-checkpoints/
 results/.crossover-cache/
+
+results/markov_ratio/.dynamic_cache/
