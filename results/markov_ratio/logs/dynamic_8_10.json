@@ -1,0 +1,14 @@
+{
+  "seconds": 1940.760653708,
+  "completed": 104,
+  "jobs": 126,
+  "peak_MiB": 395.640625,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "sizes": [
+    8,
+    10
+  ],
+  "only": null,
+  "smoke": false
+}

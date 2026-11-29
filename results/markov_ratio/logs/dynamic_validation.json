@@ -1,0 +1,26 @@
+{
+  "direct_anchor_cells": 8,
+  "direct_anchor_max_abs": 8.205214724557749e-15,
+  "archive_cells": 8442,
+  "archive_max_abs": {
+    "raw": 2.4424906541753444e-15,
+    "G_F": 5.551115123125783e-15,
+    "G_delta": 2.7755575615628914e-15,
+    "D": 1.887379141862766e-15,
+    "C": 2.220446049250313e-15,
+    "a_w": 3.774758283725532e-15,
+    "a_v": 5.551115123125783e-16
+  },
+  "conjunction_identity_max_abs": 2.220446049250313e-16,
+  "raw_imag_max": 1.3149839847573373e-15,
+  "base_minus_one_max_beta_1e6": 3.353317623577823e-12,
+  "finite_sizes": [
+    8,
+    10,
+    12
+  ],
+  "infinite_size_validation_max_abs_z": 2.170411690096986,
+  "sampled_columns": 10368,
+  "max_propagation_norm_residual": 1.0269562977782698e-13,
+  "max_Chebyshev_operator_norm_error_bound": 9.183669151685895e-14
+}

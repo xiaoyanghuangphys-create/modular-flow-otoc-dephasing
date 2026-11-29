@@ -1,0 +1,108 @@
+Temperature scaling of the modular OTOC effective length and Markov length
+Reference production and reproduction audit
+
+Repository base: 6507d15b7011740e6d17fefed86f4d80bb409fdb
+Branch: research/modular-otoc-markov-length-ratio
+Premeasurement specifications: 358263a, 25d5715, a34488d.
+Supplemental finite-volume physical size control: a5ae542.
+Machine: Apple M2, 8 GiB unified memory, macOS arm64. Python 3.9.6,
+NumPy 2.0.2, SciPy 1.13.1, Matplotlib 3.9.4, pytest 8.4.2.
+Spin lattice spacing and nearest-neighbor Ising coupling are one.
+Sampling seeds and synthetic-data seeds are in the checked-in configurations.
+
+Run from the repository root. Use a new output directory for the one-command
+driver, or pass --resume to reuse a compatible partially completed run.
+
+python3 -m pytest -q
+python3 scripts/markov_ratio_verify.py --check
+python3 scripts/markov_ratio_reproduce.py --smoke --out /tmp/modular-ratio-smoke
+python3 scripts/markov_ratio_reproduce.py --out /tmp/modular-ratio-full --check-reference
+
+The sequential driver uses Agg, numerical thread limits of one, and local
+Matplotlib/cache directories. Its source fixes the argument list for each stage,
+and its destination log records the executed drivers and elapsed times. For production the stages below were executed in task-sized
+groups, allowing independent measurements and validations to overlap. OUT below
+denotes results/markov_ratio. The single driver specifies the same production grid.
+
+PYTHONPATH=src python3 scripts/markov_ratio_clock_series.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_clock_check.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_fixed_s.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static.py --stage dense --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static.py --stage precision --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static.py --stage transverse --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static.py --stage process --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static.py --stage figure --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_static_long.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_dynamic.py --sizes 8 10 --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_dynamic.py --sizes 12 --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_infinite_size.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_fit_columns.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_dynamic_anchors.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_dynamic_validation.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_fit.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_fit_plot.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_compare.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_summary.py --out OUT
+PYTHONPATH=src python3 scripts/markov_ratio_verify.py --out OUT
+
+Runtime and peak resident memory from the production stage logs:
+
+Stage                                      Elapsed seconds      Peak MiB
+Dense spin entropy, recorded run                     41.51        635.42
+High-precision entropy                              489.14        139.53
+Transverse Gaussian control                           1.39         60.25
+Static fit and processing                             1.35         68.94
+Static figures                                        2.35        130.11
+Long-buffer high-precision check                    333.46        273.67
+Exact thermal and physical controls, L8 and L10    1940.76        395.64
+L12 projected thermal traces, last worker           680.66       2332.33
+Independent physical column sampler, L8/14/16       161.00        222.31
+Dynamic fitting and window analysis                  76.70        122.34
+
+The L12 checkpoint spanned two worker launches. Timed production of its first
+nine physical times took 486.9 s, and its remaining sixteen took 676.6 s,
+excluding eigenbasis/thermal-matrix setup. The 680.66 s row describes the last
+worker, including restart overhead. These times are not a total for the study.
+Other production stages did not save comparable peak-memory or timing records.
+The raw dynamics cache contains eigenvectors and per-probe or per-time
+checkpoints. The public runner keys it on source/config fingerprints, smoke
+selection and NumPy version. Large reusable matrices are outside the scientific
+release. Implementation development resumed completed slices after checking
+their numerical equivalence; every final L12 row uses the projected trace.
+
+Independent validation
+
+* The complete Python test suite passed all 335 tests. Direct spin products and
+  commutator norms verified the regulated quarter factors, signed clocks, Pauli
+  species, both complete trace backends and Chebyshev-propagated columns.
+* A fresh full-temperature L8 run regenerated all 78 compressed raw measurement
+  shards byte for byte, with single-thread BLAS. Independent smoke raw runs
+  matched byte for byte as well.
+* All ten production static CSV tables were independently regenerated and
+  matched byte for byte (dense spin, high precision, transverse, longer buffer,
+  coefficients, powers, rates, size drift, window fits and temperature summary).
+* Original archive overlap: 8,442 physical cells, max discrepancy 5.56e-15.
+  Independent L12 energy-basis anchors: eight records, max discrepancy
+  8.21e-15. Before the faster projected algorithm, two whole L12 XX cases
+  were also evaluated in the direct eigenbasis. All 200 tabulated comparisons
+  agreed within 1.65e-14. All 133,906 thermal/limit records satisfy the signed
+  loss/connected identity within 2.23e-16. The additional column experiment
+  retains 10,368 draws and 648 means, with 16 draws per finite-size point.
+* Independent reconstruction of 4,084 production plane fits from their raw
+  data and masks (five temperatures) reproduced fitted kappa and held-out log
+  RMSE to within 5.0e-12 and 4.0e-11 respectively.
+* A complete isolated smoke run took 34.05 s. Its 73 scientific artifacts
+  comprised 50 tabular outputs, 11 PDF/PNG figure pairs and the summary.
+  Independent QA verified the producing scripts, rebuilt 623 smoke plane fits
+  and 403 linked static/dynamic ratio records, and checked all three synthetic
+  families. Every PDF was rasterized and every PNG decoded for comparison.
+  Smoke tables needing unavailable larger sizes are explicitly header-only.
+
+The full figures, fits and matching procedures use the completed production
+measurements. The full dense OTOC scan was not repeated a second time from an
+entirely clean production directory. The full --check-reference command is
+provided for that comparison. The independent repetitions above specify the
+scope of the byte-identical results actually tested. The release manifest
+records the final checksums, generation commands, and input/source hashes.
+
+A separate full-grid analysis started from 19 saved measurement and static-control artifacts. It regenerated the remaining 56 scientific artifacts, including all fits, temperature models, joined ratios, dynamic and summary figures, and summary JSON. The resulting 75-artifact set matched the production release byte for byte. The repeated fit took 75.96 s, fit plots 22.01 s, temperature comparisons 23.42 s and summary 7.24 s.

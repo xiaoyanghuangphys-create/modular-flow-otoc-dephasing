@@ -1,0 +1,18 @@
+{
+  "smoke": false,
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "new_native_grids": 350,
+  "registered_windows": 21780,
+  "single_passes": 4,
+  "promotions": 0,
+  "exploratory_single_passes": 86,
+  "exploratory_threshold_passes": 8,
+  "exploratory_matching_families": 0,
+  "windows": 153896,
+  "local_rows": 148194,
+  "ray_rows": 26754,
+  "spatial_cuts": 15567,
+  "seconds": 76.69568820799999,
+  "peak_MiB": 122.34375
+}

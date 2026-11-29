@@ -28,6 +28,18 @@ python scripts/markov_bound_reproduce.py --out "$(mktemp -d)" --check-reference
 python scripts/markov_bound_verify.py --check
 ```
 
+### How does the OTOC length change with temperature?
+
+A 34-temperature study follows the tilted-field Ising Gibbs chain at fixed physical time, fixed modular time and fixed rays. At high temperature a finite-window physical-time OTOC length can approach a positive limit while the fixed-buffer Markov length shrinks as the inverse of four times the logarithm of temperature. This makes their descriptive ratio grow. A separate temperature-dependent bound proves that the uniform Markov length also shrinks. The original conjecture still requires a genuine growth front. [Temperature-ratio report](report/modular_otoc_markov_length_ratio.md) · [Machine-readable summary](results/markov_ratio/summary.json) · [Data and figure manifest](results/markov_ratio/manifest.json)
+
+With the dependencies below installed, the following commands verify the saved calculations and regenerate the reduced or full experiment into a new directory.
+
+~~~sh
+python3 scripts/markov_ratio_verify.py --check
+python3 scripts/markov_ratio_reproduce.py --smoke --out /tmp/modular-ratio-smoke
+python3 scripts/markov_ratio_reproduce.py --out /tmp/modular-ratio-full --check-reference
+~~~
+
 ### Reproduce the calculations
 
 Run the following from the repository root. The tested environment used Python 3.9.6 on arm64 macOS. The exact dependency versions are in [requirements.txt](requirements.txt). All calculations use CPU enumeration or the analytic reductions described in the report.

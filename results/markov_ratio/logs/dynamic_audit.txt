@@ -1,0 +1,38 @@
+Thermal dynamics numerical audit
+Base revision 6507d15b7011740e6d17fefed86f4d80bb409fdb.
+Primary dynamic grids were frozen at a34488d; the physical size extension at a5ae542.
+Apple M2, 8 GiB, arm64, Python 3.9.6, NumPy 2.0.2.
+
+python3 scripts/markov_ratio_dynamic.py --sizes 8 10
+The L8/10 worker took 1940.76 s; peak 395.64 MiB.
+python3 scripts/markov_ratio_dynamic.py --sizes 12
+The L12 production used the Hermitian projected-block algorithm. Per-time working
+durations were 486.9 s in aggregate for its first nine grid points (serial pairs),
+676.6 s for its remaining sixteen (two independent pairs at a time). These sums
+exclude eigensystem and thermal precomputation. Final worker peak 2332.33 MiB.
+Calibration before this optimization used the original direct energy-basis trace.
+Two complete, independently produced L12/XX cases, x=4,5, at all 4 temperatures
+and all 25 times agreed with the projected outputs to max 1.65e-14 across all
+eight raw, baseline, affinity, connected, loss, and commutator values.
+The clean production driver runs the projected backend for all 25 L12 grid times.
+
+133906 raw signed observations, comprising 126344 finite-temperature records,
+4907 independent beta=0 physical-time records and 2655 exact frozen modular records.
+The raw physical infinite-temperature records have no defined modular time.
+All 78 L8 compressed measurement shards were independently regenerated with BLAS
+thread limits set to one and compared byte for byte. Two separately run smoke
+raw outputs also matched byte for byte.
+
+python3 scripts/markov_ratio_dynamic_anchors.py
+python3 scripts/markov_ratio_infinite_size.py
+python3 scripts/markov_ratio_dynamic_validation.py
+Eight saved, independently diagonalized L12 benchmark records gave maximum error
+8.21e-15 across all tested thermal quantities including normalized D. 8442 cells
+overlap the original archived direct traces, giving max discrepancy 5.56e-15.
+Max |G_F - (G_F(0) + G_delta)|=2.23e-16. Measured raw imaginary residual in the
+direct method never exceeded 1.32e-15. The projected formula is real by construction.
+
+Independent L8,14,16 infinite-temperature column experiment: 648 means, 10368
+individual sample contributions. 161.0 s, 222.31 MiB peak. Small L exact complete
+trace and sample mean differed by at most 2.171 estimated sampling standard errors.
+Max single propagator Chebyshev tail bound 9.19e-14, observed norm residual 1.03e-13.
